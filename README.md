@@ -22,7 +22,7 @@ Consumers should use released artifacts directly. Code generation is only requir
 
 ### Go
 
-Install the versioned module with `go get github.com/schemo-app/proto@v0.7.0`.
+Install the versioned module with `go get github.com/schemo-app/proto@v0.8.0`.
 
 Import generated RPC packages:
 
