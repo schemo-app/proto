@@ -43,6 +43,9 @@ const (
 	WorkspaceServiceGetProcedure = "/workspace.v1.WorkspaceService/Get"
 	// WorkspaceServiceListProcedure is the fully-qualified name of the WorkspaceService's List RPC.
 	WorkspaceServiceListProcedure = "/workspace.v1.WorkspaceService/List"
+	// WorkspaceServiceListDevicesProcedure is the fully-qualified name of the WorkspaceService's
+	// ListDevices RPC.
+	WorkspaceServiceListDevicesProcedure = "/workspace.v1.WorkspaceService/ListDevices"
 	// WorkspaceServiceListDeletedProcedure is the fully-qualified name of the WorkspaceService's
 	// ListDeleted RPC.
 	WorkspaceServiceListDeletedProcedure = "/workspace.v1.WorkspaceService/ListDeleted"
@@ -61,6 +64,9 @@ type WorkspaceServiceClient interface {
 	Delete(context.Context, *v1.DeleteRequest) (*v1.DeleteResponse, error)
 	Get(context.Context, *v1.GetRequest) (*v1.GetResponse, error)
 	List(context.Context, *v1.ListRequest) (*v1.ListResponse, error)
+	// ListDevices returns the devices that pull the spaces List returns, each with how far it has
+	// got.
+	ListDevices(context.Context, *v1.ListDevicesRequest) (*v1.ListDevicesResponse, error)
 	// ListDeleted returns the deleted workspaces the caller may restore, across every org they are
 	// in, newest deletion first.
 	ListDeleted(context.Context, *v1.ListDeletedRequest) (*v1.ListDeletedResponse, error)
@@ -109,6 +115,12 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(workspaceServiceMethods.ByName("List")),
 			connect.WithClientOptions(opts...),
 		),
+		listDevices: connect.NewClient[v1.ListDevicesRequest, v1.ListDevicesResponse](
+			httpClient,
+			baseURL+WorkspaceServiceListDevicesProcedure,
+			connect.WithSchema(workspaceServiceMethods.ByName("ListDevices")),
+			connect.WithClientOptions(opts...),
+		),
 		listDeleted: connect.NewClient[v1.ListDeletedRequest, v1.ListDeletedResponse](
 			httpClient,
 			baseURL+WorkspaceServiceListDeletedProcedure,
@@ -137,6 +149,7 @@ type workspaceServiceClient struct {
 	delete      *connect.Client[v1.DeleteRequest, v1.DeleteResponse]
 	get         *connect.Client[v1.GetRequest, v1.GetResponse]
 	list        *connect.Client[v1.ListRequest, v1.ListResponse]
+	listDevices *connect.Client[v1.ListDevicesRequest, v1.ListDevicesResponse]
 	listDeleted *connect.Client[v1.ListDeletedRequest, v1.ListDeletedResponse]
 	restore     *connect.Client[v1.RestoreRequest, v1.RestoreResponse]
 	purge       *connect.Client[v1.PurgeRequest, v1.PurgeResponse]
@@ -187,6 +200,15 @@ func (c *workspaceServiceClient) List(ctx context.Context, req *v1.ListRequest) 
 	return nil, err
 }
 
+// ListDevices calls workspace.v1.WorkspaceService.ListDevices.
+func (c *workspaceServiceClient) ListDevices(ctx context.Context, req *v1.ListDevicesRequest) (*v1.ListDevicesResponse, error) {
+	response, err := c.listDevices.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
 // ListDeleted calls workspace.v1.WorkspaceService.ListDeleted.
 func (c *workspaceServiceClient) ListDeleted(ctx context.Context, req *v1.ListDeletedRequest) (*v1.ListDeletedResponse, error) {
 	response, err := c.listDeleted.CallUnary(ctx, connect.NewRequest(req))
@@ -222,6 +244,9 @@ type WorkspaceServiceHandler interface {
 	Delete(context.Context, *v1.DeleteRequest) (*v1.DeleteResponse, error)
 	Get(context.Context, *v1.GetRequest) (*v1.GetResponse, error)
 	List(context.Context, *v1.ListRequest) (*v1.ListResponse, error)
+	// ListDevices returns the devices that pull the spaces List returns, each with how far it has
+	// got.
+	ListDevices(context.Context, *v1.ListDevicesRequest) (*v1.ListDevicesResponse, error)
 	// ListDeleted returns the deleted workspaces the caller may restore, across every org they are
 	// in, newest deletion first.
 	ListDeleted(context.Context, *v1.ListDeletedRequest) (*v1.ListDeletedResponse, error)
@@ -266,6 +291,12 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 		connect.WithSchema(workspaceServiceMethods.ByName("List")),
 		connect.WithHandlerOptions(opts...),
 	)
+	workspaceServiceListDevicesHandler := connect.NewUnaryHandlerSimple(
+		WorkspaceServiceListDevicesProcedure,
+		svc.ListDevices,
+		connect.WithSchema(workspaceServiceMethods.ByName("ListDevices")),
+		connect.WithHandlerOptions(opts...),
+	)
 	workspaceServiceListDeletedHandler := connect.NewUnaryHandlerSimple(
 		WorkspaceServiceListDeletedProcedure,
 		svc.ListDeleted,
@@ -296,6 +327,8 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 			workspaceServiceGetHandler.ServeHTTP(w, r)
 		case WorkspaceServiceListProcedure:
 			workspaceServiceListHandler.ServeHTTP(w, r)
+		case WorkspaceServiceListDevicesProcedure:
+			workspaceServiceListDevicesHandler.ServeHTTP(w, r)
 		case WorkspaceServiceListDeletedProcedure:
 			workspaceServiceListDeletedHandler.ServeHTTP(w, r)
 		case WorkspaceServiceRestoreProcedure:
@@ -329,6 +362,10 @@ func (UnimplementedWorkspaceServiceHandler) Get(context.Context, *v1.GetRequest)
 
 func (UnimplementedWorkspaceServiceHandler) List(context.Context, *v1.ListRequest) (*v1.ListResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("workspace.v1.WorkspaceService.List is not implemented"))
+}
+
+func (UnimplementedWorkspaceServiceHandler) ListDevices(context.Context, *v1.ListDevicesRequest) (*v1.ListDevicesResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("workspace.v1.WorkspaceService.ListDevices is not implemented"))
 }
 
 func (UnimplementedWorkspaceServiceHandler) ListDeleted(context.Context, *v1.ListDeletedRequest) (*v1.ListDeletedResponse, error) {

@@ -3,6 +3,7 @@ syntax = "proto3";
 package billing.v1;
 
 import "common/v1/access.proto";
+import "plan/v1/plan.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/schemo-app/proto/go/billing/v1;billing";
@@ -146,6 +147,9 @@ message Offer {
   int32 total_seats = 7;
 
   string unavailable_code = 8;
+
+  // The limits the tier holds with total_seats, to compare with the organisation's usage.
+  repeated plan.v1.QuotaLimit quotas = 9;
 }
 
 message SubscribeRequest {

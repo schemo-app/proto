@@ -24,6 +24,7 @@ const (
 	WorkspaceService_Delete_FullMethodName      = "/workspace.v1.WorkspaceService/Delete"
 	WorkspaceService_Get_FullMethodName         = "/workspace.v1.WorkspaceService/Get"
 	WorkspaceService_List_FullMethodName        = "/workspace.v1.WorkspaceService/List"
+	WorkspaceService_ListDevices_FullMethodName = "/workspace.v1.WorkspaceService/ListDevices"
 	WorkspaceService_ListDeleted_FullMethodName = "/workspace.v1.WorkspaceService/ListDeleted"
 	WorkspaceService_Restore_FullMethodName     = "/workspace.v1.WorkspaceService/Restore"
 	WorkspaceService_Purge_FullMethodName       = "/workspace.v1.WorkspaceService/Purge"
@@ -39,6 +40,9 @@ type WorkspaceServiceClient interface {
 	Delete(ctx context.Context, in *DeleteRequest, opts ...grpc.CallOption) (*DeleteResponse, error)
 	Get(ctx context.Context, in *GetRequest, opts ...grpc.CallOption) (*GetResponse, error)
 	List(ctx context.Context, in *ListRequest, opts ...grpc.CallOption) (*ListResponse, error)
+	// ListDevices returns the devices that pull the spaces List returns, each with how far it has
+	// got.
+	ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...grpc.CallOption) (*ListDevicesResponse, error)
 	// ListDeleted returns the deleted workspaces the caller may restore, across every org they are
 	// in, newest deletion first.
 	ListDeleted(ctx context.Context, in *ListDeletedRequest, opts ...grpc.CallOption) (*ListDeletedResponse, error)
@@ -104,6 +108,16 @@ func (c *workspaceServiceClient) List(ctx context.Context, in *ListRequest, opts
 	return out, nil
 }
 
+func (c *workspaceServiceClient) ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...grpc.CallOption) (*ListDevicesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDevicesResponse)
+	err := c.cc.Invoke(ctx, WorkspaceService_ListDevices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *workspaceServiceClient) ListDeleted(ctx context.Context, in *ListDeletedRequest, opts ...grpc.CallOption) (*ListDeletedResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListDeletedResponse)
@@ -144,6 +158,9 @@ type WorkspaceServiceServer interface {
 	Delete(context.Context, *DeleteRequest) (*DeleteResponse, error)
 	Get(context.Context, *GetRequest) (*GetResponse, error)
 	List(context.Context, *ListRequest) (*ListResponse, error)
+	// ListDevices returns the devices that pull the spaces List returns, each with how far it has
+	// got.
+	ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error)
 	// ListDeleted returns the deleted workspaces the caller may restore, across every org they are
 	// in, newest deletion first.
 	ListDeleted(context.Context, *ListDeletedRequest) (*ListDeletedResponse, error)
@@ -173,6 +190,9 @@ func (UnimplementedWorkspaceServiceServer) Get(context.Context, *GetRequest) (*G
 }
 func (UnimplementedWorkspaceServiceServer) List(context.Context, *ListRequest) (*ListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedWorkspaceServiceServer) ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDevices not implemented")
 }
 func (UnimplementedWorkspaceServiceServer) ListDeleted(context.Context, *ListDeletedRequest) (*ListDeletedResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDeleted not implemented")
@@ -294,6 +314,24 @@ func _WorkspaceService_List_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WorkspaceService_ListDevices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDevicesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkspaceServiceServer).ListDevices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkspaceService_ListDevices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkspaceServiceServer).ListDevices(ctx, req.(*ListDevicesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WorkspaceService_ListDeleted_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListDeletedRequest)
 	if err := dec(in); err != nil {
@@ -374,6 +412,10 @@ var WorkspaceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "List",
 			Handler:    _WorkspaceService_List_Handler,
+		},
+		{
+			MethodName: "ListDevices",
+			Handler:    _WorkspaceService_ListDevices_Handler,
 		},
 		{
 			MethodName: "ListDeleted",

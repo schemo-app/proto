@@ -5,6 +5,7 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import type { QuotaLimit } from "../../plan/v1/plan_pb.js";
 
 /**
  * Describes the file billing/v1/billing.proto.
@@ -211,6 +212,13 @@ export declare type Offer = Message<"billing.v1.Offer"> & {
    * @generated from field: string unavailable_code = 8;
    */
   unavailableCode: string;
+
+  /**
+   * The limits the tier holds with total_seats, to compare with the organisation's usage.
+   *
+   * @generated from field: repeated plan.v1.QuotaLimit quotas = 9;
+   */
+  quotas: QuotaLimit[];
 };
 
 /**

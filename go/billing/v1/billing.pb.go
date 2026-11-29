@@ -8,6 +8,7 @@ package billing
 
 import (
 	_ "github.com/schemo-app/proto/go/common/v1"
+	v1 "github.com/schemo-app/proto/go/plan/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -770,6 +771,7 @@ type Offer struct {
 	xxx_hidden_TotalAmount     *Money                 `protobuf:"bytes,6,opt,name=total_amount,json=totalAmount,proto3"`
 	xxx_hidden_TotalSeats      int32                  `protobuf:"varint,7,opt,name=total_seats,json=totalSeats,proto3"`
 	xxx_hidden_UnavailableCode string                 `protobuf:"bytes,8,opt,name=unavailable_code,json=unavailableCode,proto3"`
+	xxx_hidden_Quotas          *[]*v1.QuotaLimit      `protobuf:"bytes,9,rep,name=quotas,proto3"`
 	unknownFields              protoimpl.UnknownFields
 	sizeCache                  protoimpl.SizeCache
 }
@@ -855,6 +857,15 @@ func (x *Offer) GetUnavailableCode() string {
 	return ""
 }
 
+func (x *Offer) GetQuotas() []*v1.QuotaLimit {
+	if x != nil {
+		if x.xxx_hidden_Quotas != nil {
+			return *x.xxx_hidden_Quotas
+		}
+	}
+	return nil
+}
+
 func (x *Offer) SetTier(v string) {
 	x.xxx_hidden_Tier = v
 }
@@ -885,6 +896,10 @@ func (x *Offer) SetTotalSeats(v int32) {
 
 func (x *Offer) SetUnavailableCode(v string) {
 	x.xxx_hidden_UnavailableCode = v
+}
+
+func (x *Offer) SetQuotas(v []*v1.QuotaLimit) {
+	x.xxx_hidden_Quotas = &v
 }
 
 func (x *Offer) HasAmount() bool {
@@ -931,6 +946,8 @@ type Offer_builder struct {
 	TotalAmount     *Money
 	TotalSeats      int32
 	UnavailableCode string
+	// The limits the tier holds with total_seats, to compare with the organisation's usage.
+	Quotas []*v1.QuotaLimit
 }
 
 func (b0 Offer_builder) Build() *Offer {
@@ -945,6 +962,7 @@ func (b0 Offer_builder) Build() *Offer {
 	x.xxx_hidden_TotalAmount = b.TotalAmount
 	x.xxx_hidden_TotalSeats = b.TotalSeats
 	x.xxx_hidden_UnavailableCode = b.UnavailableCode
+	x.xxx_hidden_Quotas = &b.Quotas
 	return m0
 }
 
@@ -2377,7 +2395,7 @@ var File_billing_v1_billing_proto protoreflect.FileDescriptor
 const file_billing_v1_billing_proto_rawDesc = "" +
 	"\n" +
 	"\x18billing/v1/billing.proto\x12\n" +
-	"billing.v1\x1a\x16common/v1/access.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"F\n" +
+	"billing.v1\x1a\x16common/v1/access.proto\x1a\x12plan/v1/plan.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"F\n" +
 	"\x05Money\x12!\n" +
 	"\famount_minor\x18\x01 \x01(\x03R\vamountMinor\x12\x1a\n" +
 	"\bcurrency\x18\x02 \x01(\tR\bcurrency\"\x9d\x04\n" +
@@ -2409,7 +2427,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12B\n" +
 	"\x0fpaid_period_end\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\rpaidPeriodEnd\x12#\n" +
 	"\rcancel_reason\x18\n" +
-	" \x01(\tR\fcancelReason\"\xc5\x02\n" +
+	" \x01(\tR\fcancelReason\"\xf2\x02\n" +
 	"\x05Offer\x12\x12\n" +
 	"\x04tier\x18\x01 \x01(\tR\x04tier\x121\n" +
 	"\x06period\x18\x02 \x01(\x0e2\x19.billing.v1.BillingPeriodR\x06period\x12)\n" +
@@ -2420,7 +2438,8 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\ftotal_amount\x18\x06 \x01(\v2\x11.billing.v1.MoneyR\vtotalAmount\x12\x1f\n" +
 	"\vtotal_seats\x18\a \x01(\x05R\n" +
 	"totalSeats\x12)\n" +
-	"\x10unavailable_code\x18\b \x01(\tR\x0funavailableCode\"\xaf\x01\n" +
+	"\x10unavailable_code\x18\b \x01(\tR\x0funavailableCode\x12+\n" +
+	"\x06quotas\x18\t \x03(\v2\x13.plan.v1.QuotaLimitR\x06quotas\"\xaf\x01\n" +
 	"\x10SubscribeRequest\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x12\x12\n" +
 	"\x04tier\x18\x02 \x01(\tR\x04tier\x121\n" +
@@ -2548,6 +2567,7 @@ var file_billing_v1_billing_proto_goTypes = []any{
 	(*CompleteSandboxPaymentRequest)(nil),  // 24: billing.v1.CompleteSandboxPaymentRequest
 	(*CompleteSandboxPaymentResponse)(nil), // 25: billing.v1.CompleteSandboxPaymentResponse
 	(*timestamppb.Timestamp)(nil),          // 26: google.protobuf.Timestamp
+	(*v1.QuotaLimit)(nil),                  // 27: plan.v1.QuotaLimit
 }
 var file_billing_v1_billing_proto_depIdxs = []int32{
 	0,  // 0: billing.v1.Subscription.period:type_name -> billing.v1.BillingPeriod
@@ -2566,41 +2586,42 @@ var file_billing_v1_billing_proto_depIdxs = []int32{
 	4,  // 13: billing.v1.Offer.amount:type_name -> billing.v1.Money
 	4,  // 14: billing.v1.Offer.seat_amount:type_name -> billing.v1.Money
 	4,  // 15: billing.v1.Offer.total_amount:type_name -> billing.v1.Money
-	0,  // 16: billing.v1.SubscribeRequest.period:type_name -> billing.v1.BillingPeriod
-	4,  // 17: billing.v1.SubscribeResponse.amount:type_name -> billing.v1.Money
-	5,  // 18: billing.v1.SubscribeResponse.subscription:type_name -> billing.v1.Subscription
-	6,  // 19: billing.v1.GetPaymentStatusResponse.payment:type_name -> billing.v1.Payment
-	5,  // 20: billing.v1.GetPaymentStatusResponse.subscription:type_name -> billing.v1.Subscription
-	5,  // 21: billing.v1.GetSubscriptionResponse.subscription:type_name -> billing.v1.Subscription
-	5,  // 22: billing.v1.RenewNowResponse.subscription:type_name -> billing.v1.Subscription
-	5,  // 23: billing.v1.CancelSubscriptionResponse.subscription:type_name -> billing.v1.Subscription
-	6,  // 24: billing.v1.ListPaymentsResponse.payments:type_name -> billing.v1.Payment
-	7,  // 25: billing.v1.ListOffersResponse.offers:type_name -> billing.v1.Offer
-	6,  // 26: billing.v1.CompleteSandboxPaymentResponse.payment:type_name -> billing.v1.Payment
-	5,  // 27: billing.v1.CompleteSandboxPaymentResponse.subscription:type_name -> billing.v1.Subscription
-	8,  // 28: billing.v1.BillingService.Subscribe:input_type -> billing.v1.SubscribeRequest
-	10, // 29: billing.v1.BillingService.GetPaymentStatus:input_type -> billing.v1.GetPaymentStatusRequest
-	12, // 30: billing.v1.BillingService.GetSubscription:input_type -> billing.v1.GetSubscriptionRequest
-	14, // 31: billing.v1.BillingService.RenewNow:input_type -> billing.v1.RenewNowRequest
-	16, // 32: billing.v1.BillingService.CancelSubscription:input_type -> billing.v1.CancelSubscriptionRequest
-	18, // 33: billing.v1.BillingService.ListPayments:input_type -> billing.v1.ListPaymentsRequest
-	20, // 34: billing.v1.BillingService.ListOffers:input_type -> billing.v1.ListOffersRequest
-	22, // 35: billing.v1.BillingService.GetPortal:input_type -> billing.v1.GetPortalRequest
-	24, // 36: billing.v1.BillingService.CompleteSandboxPayment:input_type -> billing.v1.CompleteSandboxPaymentRequest
-	9,  // 37: billing.v1.BillingService.Subscribe:output_type -> billing.v1.SubscribeResponse
-	11, // 38: billing.v1.BillingService.GetPaymentStatus:output_type -> billing.v1.GetPaymentStatusResponse
-	13, // 39: billing.v1.BillingService.GetSubscription:output_type -> billing.v1.GetSubscriptionResponse
-	15, // 40: billing.v1.BillingService.RenewNow:output_type -> billing.v1.RenewNowResponse
-	17, // 41: billing.v1.BillingService.CancelSubscription:output_type -> billing.v1.CancelSubscriptionResponse
-	19, // 42: billing.v1.BillingService.ListPayments:output_type -> billing.v1.ListPaymentsResponse
-	21, // 43: billing.v1.BillingService.ListOffers:output_type -> billing.v1.ListOffersResponse
-	23, // 44: billing.v1.BillingService.GetPortal:output_type -> billing.v1.GetPortalResponse
-	25, // 45: billing.v1.BillingService.CompleteSandboxPayment:output_type -> billing.v1.CompleteSandboxPaymentResponse
-	37, // [37:46] is the sub-list for method output_type
-	28, // [28:37] is the sub-list for method input_type
-	28, // [28:28] is the sub-list for extension type_name
-	28, // [28:28] is the sub-list for extension extendee
-	0,  // [0:28] is the sub-list for field type_name
+	27, // 16: billing.v1.Offer.quotas:type_name -> plan.v1.QuotaLimit
+	0,  // 17: billing.v1.SubscribeRequest.period:type_name -> billing.v1.BillingPeriod
+	4,  // 18: billing.v1.SubscribeResponse.amount:type_name -> billing.v1.Money
+	5,  // 19: billing.v1.SubscribeResponse.subscription:type_name -> billing.v1.Subscription
+	6,  // 20: billing.v1.GetPaymentStatusResponse.payment:type_name -> billing.v1.Payment
+	5,  // 21: billing.v1.GetPaymentStatusResponse.subscription:type_name -> billing.v1.Subscription
+	5,  // 22: billing.v1.GetSubscriptionResponse.subscription:type_name -> billing.v1.Subscription
+	5,  // 23: billing.v1.RenewNowResponse.subscription:type_name -> billing.v1.Subscription
+	5,  // 24: billing.v1.CancelSubscriptionResponse.subscription:type_name -> billing.v1.Subscription
+	6,  // 25: billing.v1.ListPaymentsResponse.payments:type_name -> billing.v1.Payment
+	7,  // 26: billing.v1.ListOffersResponse.offers:type_name -> billing.v1.Offer
+	6,  // 27: billing.v1.CompleteSandboxPaymentResponse.payment:type_name -> billing.v1.Payment
+	5,  // 28: billing.v1.CompleteSandboxPaymentResponse.subscription:type_name -> billing.v1.Subscription
+	8,  // 29: billing.v1.BillingService.Subscribe:input_type -> billing.v1.SubscribeRequest
+	10, // 30: billing.v1.BillingService.GetPaymentStatus:input_type -> billing.v1.GetPaymentStatusRequest
+	12, // 31: billing.v1.BillingService.GetSubscription:input_type -> billing.v1.GetSubscriptionRequest
+	14, // 32: billing.v1.BillingService.RenewNow:input_type -> billing.v1.RenewNowRequest
+	16, // 33: billing.v1.BillingService.CancelSubscription:input_type -> billing.v1.CancelSubscriptionRequest
+	18, // 34: billing.v1.BillingService.ListPayments:input_type -> billing.v1.ListPaymentsRequest
+	20, // 35: billing.v1.BillingService.ListOffers:input_type -> billing.v1.ListOffersRequest
+	22, // 36: billing.v1.BillingService.GetPortal:input_type -> billing.v1.GetPortalRequest
+	24, // 37: billing.v1.BillingService.CompleteSandboxPayment:input_type -> billing.v1.CompleteSandboxPaymentRequest
+	9,  // 38: billing.v1.BillingService.Subscribe:output_type -> billing.v1.SubscribeResponse
+	11, // 39: billing.v1.BillingService.GetPaymentStatus:output_type -> billing.v1.GetPaymentStatusResponse
+	13, // 40: billing.v1.BillingService.GetSubscription:output_type -> billing.v1.GetSubscriptionResponse
+	15, // 41: billing.v1.BillingService.RenewNow:output_type -> billing.v1.RenewNowResponse
+	17, // 42: billing.v1.BillingService.CancelSubscription:output_type -> billing.v1.CancelSubscriptionResponse
+	19, // 43: billing.v1.BillingService.ListPayments:output_type -> billing.v1.ListPaymentsResponse
+	21, // 44: billing.v1.BillingService.ListOffers:output_type -> billing.v1.ListOffersResponse
+	23, // 45: billing.v1.BillingService.GetPortal:output_type -> billing.v1.GetPortalResponse
+	25, // 46: billing.v1.BillingService.CompleteSandboxPayment:output_type -> billing.v1.CompleteSandboxPaymentResponse
+	38, // [38:47] is the sub-list for method output_type
+	29, // [29:38] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_billing_v1_billing_proto_init() }

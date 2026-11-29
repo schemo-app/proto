@@ -1578,6 +1578,274 @@ func (b0 ListResponse_builder) Build() *ListResponse {
 	return m0
 }
 
+type ListDevicesRequest struct {
+	state            protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_OrgId string                 `protobuf:"bytes,1,opt,name=org_id,json=orgId,proto3"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ListDevicesRequest) Reset() {
+	*x = ListDevicesRequest{}
+	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDevicesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDevicesRequest) ProtoMessage() {}
+
+func (x *ListDevicesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListDevicesRequest) GetOrgId() string {
+	if x != nil {
+		return x.xxx_hidden_OrgId
+	}
+	return ""
+}
+
+func (x *ListDevicesRequest) SetOrgId(v string) {
+	x.xxx_hidden_OrgId = v
+}
+
+type ListDevicesRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	OrgId string
+}
+
+func (b0 ListDevicesRequest_builder) Build() *ListDevicesRequest {
+	m0 := &ListDevicesRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_OrgId = b.OrgId
+	return m0
+}
+
+// A device's place in one space's changes.
+type SyncedDevice struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WorkspaceId string                 `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId,proto3"`
+	xxx_hidden_Person      *v1.Person             `protobuf:"bytes,2,opt,name=person,proto3"`
+	xxx_hidden_DeviceName  string                 `protobuf:"bytes,3,opt,name=device_name,json=deviceName,proto3"`
+	xxx_hidden_Platform    string                 `protobuf:"bytes,4,opt,name=platform,proto3"`
+	xxx_hidden_PulledAt    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=pulled_at,json=pulledAt,proto3"`
+	xxx_hidden_Lagging     bool                   `protobuf:"varint,6,opt,name=lagging,proto3"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *SyncedDevice) Reset() {
+	*x = SyncedDevice{}
+	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SyncedDevice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SyncedDevice) ProtoMessage() {}
+
+func (x *SyncedDevice) ProtoReflect() protoreflect.Message {
+	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *SyncedDevice) GetWorkspaceId() string {
+	if x != nil {
+		return x.xxx_hidden_WorkspaceId
+	}
+	return ""
+}
+
+func (x *SyncedDevice) GetPerson() *v1.Person {
+	if x != nil {
+		return x.xxx_hidden_Person
+	}
+	return nil
+}
+
+func (x *SyncedDevice) GetDeviceName() string {
+	if x != nil {
+		return x.xxx_hidden_DeviceName
+	}
+	return ""
+}
+
+func (x *SyncedDevice) GetPlatform() string {
+	if x != nil {
+		return x.xxx_hidden_Platform
+	}
+	return ""
+}
+
+func (x *SyncedDevice) GetPulledAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_PulledAt
+	}
+	return nil
+}
+
+func (x *SyncedDevice) GetLagging() bool {
+	if x != nil {
+		return x.xxx_hidden_Lagging
+	}
+	return false
+}
+
+func (x *SyncedDevice) SetWorkspaceId(v string) {
+	x.xxx_hidden_WorkspaceId = v
+}
+
+func (x *SyncedDevice) SetPerson(v *v1.Person) {
+	x.xxx_hidden_Person = v
+}
+
+func (x *SyncedDevice) SetDeviceName(v string) {
+	x.xxx_hidden_DeviceName = v
+}
+
+func (x *SyncedDevice) SetPlatform(v string) {
+	x.xxx_hidden_Platform = v
+}
+
+func (x *SyncedDevice) SetPulledAt(v *timestamppb.Timestamp) {
+	x.xxx_hidden_PulledAt = v
+}
+
+func (x *SyncedDevice) SetLagging(v bool) {
+	x.xxx_hidden_Lagging = v
+}
+
+func (x *SyncedDevice) HasPerson() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Person != nil
+}
+
+func (x *SyncedDevice) HasPulledAt() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_PulledAt != nil
+}
+
+func (x *SyncedDevice) ClearPerson() {
+	x.xxx_hidden_Person = nil
+}
+
+func (x *SyncedDevice) ClearPulledAt() {
+	x.xxx_hidden_PulledAt = nil
+}
+
+type SyncedDevice_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	WorkspaceId string
+	Person      *v1.Person
+	DeviceName  string
+	Platform    string
+	// When the device last asked the space for changes.
+	PulledAt *timestamppb.Timestamp
+	// Changes it has not received have waited for it longer than a day.
+	Lagging bool
+}
+
+func (b0 SyncedDevice_builder) Build() *SyncedDevice {
+	m0 := &SyncedDevice{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_WorkspaceId = b.WorkspaceId
+	x.xxx_hidden_Person = b.Person
+	x.xxx_hidden_DeviceName = b.DeviceName
+	x.xxx_hidden_Platform = b.Platform
+	x.xxx_hidden_PulledAt = b.PulledAt
+	x.xxx_hidden_Lagging = b.Lagging
+	return m0
+}
+
+type ListDevicesResponse struct {
+	state              protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Devices *[]*SyncedDevice       `protobuf:"bytes,1,rep,name=devices,proto3"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ListDevicesResponse) Reset() {
+	*x = ListDevicesResponse{}
+	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDevicesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDevicesResponse) ProtoMessage() {}
+
+func (x *ListDevicesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListDevicesResponse) GetDevices() []*SyncedDevice {
+	if x != nil {
+		if x.xxx_hidden_Devices != nil {
+			return *x.xxx_hidden_Devices
+		}
+	}
+	return nil
+}
+
+func (x *ListDevicesResponse) SetDevices(v []*SyncedDevice) {
+	x.xxx_hidden_Devices = &v
+}
+
+type ListDevicesResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Devices []*SyncedDevice
+}
+
+func (b0 ListDevicesResponse_builder) Build() *ListDevicesResponse {
+	m0 := &ListDevicesResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Devices = &b.Devices
+	return m0
+}
+
 type ListDeletedRequest struct {
 	state         protoimpl.MessageState `protogen:"opaque.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -1586,7 +1854,7 @@ type ListDeletedRequest struct {
 
 func (x *ListDeletedRequest) Reset() {
 	*x = ListDeletedRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1598,7 +1866,7 @@ func (x *ListDeletedRequest) String() string {
 func (*ListDeletedRequest) ProtoMessage() {}
 
 func (x *ListDeletedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[13]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1631,7 +1899,7 @@ type ListDeletedResponse struct {
 
 func (x *ListDeletedResponse) Reset() {
 	*x = ListDeletedResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1643,7 +1911,7 @@ func (x *ListDeletedResponse) String() string {
 func (*ListDeletedResponse) ProtoMessage() {}
 
 func (x *ListDeletedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[14]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1704,7 +1972,7 @@ type RestoreRequest struct {
 
 func (x *RestoreRequest) Reset() {
 	*x = RestoreRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1716,7 +1984,7 @@ func (x *RestoreRequest) String() string {
 func (*RestoreRequest) ProtoMessage() {}
 
 func (x *RestoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[15]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1761,7 +2029,7 @@ type RestoreResponse struct {
 
 func (x *RestoreResponse) Reset() {
 	*x = RestoreResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1773,7 +2041,7 @@ func (x *RestoreResponse) String() string {
 func (*RestoreResponse) ProtoMessage() {}
 
 func (x *RestoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[16]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1829,7 +2097,7 @@ type PurgeRequest struct {
 
 func (x *PurgeRequest) Reset() {
 	*x = PurgeRequest{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1841,7 +2109,7 @@ func (x *PurgeRequest) String() string {
 func (*PurgeRequest) ProtoMessage() {}
 
 func (x *PurgeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[17]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1885,7 +2153,7 @@ type PurgeResponse struct {
 
 func (x *PurgeResponse) Reset() {
 	*x = PurgeResponse{}
-	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1897,7 +2165,7 @@ func (x *PurgeResponse) String() string {
 func (*PurgeResponse) ProtoMessage() {}
 
 func (x *PurgeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workspace_v1_workspace_proto_msgTypes[18]
+	mi := &file_workspace_v1_workspace_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2007,7 +2275,19 @@ const file_workspace_v1_workspace_proto_rawDesc = "" +
 	"workspaces\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1c\n" +
 	"\n" +
-	"own_org_id\x18\x03 \x01(\tR\bownOrgId\"\x14\n" +
+	"own_org_id\x18\x03 \x01(\tR\bownOrgId\"+\n" +
+	"\x12ListDevicesRequest\x12\x15\n" +
+	"\x06org_id\x18\x01 \x01(\tR\x05orgId\"\xec\x01\n" +
+	"\fSyncedDevice\x12!\n" +
+	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\x12)\n" +
+	"\x06person\x18\x02 \x01(\v2\x11.common.v1.PersonR\x06person\x12\x1f\n" +
+	"\vdevice_name\x18\x03 \x01(\tR\n" +
+	"deviceName\x12\x1a\n" +
+	"\bplatform\x18\x04 \x01(\tR\bplatform\x127\n" +
+	"\tpulled_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\bpulledAt\x12\x18\n" +
+	"\alagging\x18\x06 \x01(\bR\alagging\"K\n" +
+	"\x13ListDevicesResponse\x124\n" +
+	"\adevices\x18\x01 \x03(\v2\x1a.workspace.v1.SyncedDeviceR\adevices\"\x14\n" +
 	"\x12ListDeletedRequest\"u\n" +
 	"\x13ListDeletedResponse\x127\n" +
 	"\n" +
@@ -2028,19 +2308,20 @@ const file_workspace_v1_workspace_proto_rawDesc = "" +
 	"\x13WorkspaceVisibility\x12$\n" +
 	" WORKSPACE_VISIBILITY_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cWORKSPACE_VISIBILITY_PRIVATE\x10\x01\x12!\n" +
-	"\x1dWORKSPACE_VISIBILITY_INTERNAL\x10\x022\xea\x04\n" +
+	"\x1dWORKSPACE_VISIBILITY_INTERNAL\x10\x022\xc4\x05\n" +
 	"\x10WorkspaceService\x12I\n" +
 	"\x06Create\x12\x1b.workspace.v1.CreateRequest\x1a\x1c.workspace.v1.CreateResponse\"\x04\xc8\xf3\x18\r\x12I\n" +
 	"\x06Update\x12\x1b.workspace.v1.UpdateRequest\x1a\x1c.workspace.v1.UpdateResponse\"\x04\xc8\xf3\x18\x11\x12I\n" +
 	"\x06Delete\x12\x1b.workspace.v1.DeleteRequest\x1a\x1c.workspace.v1.DeleteResponse\"\x04\xc8\xf3\x18\x0e\x12@\n" +
 	"\x03Get\x12\x18.workspace.v1.GetRequest\x1a\x19.workspace.v1.GetResponse\"\x04\xc8\xf3\x18\x10\x12C\n" +
 	"\x04List\x12\x19.workspace.v1.ListRequest\x1a\x1a.workspace.v1.ListResponse\"\x04\xc8\xf3\x18\b\x12X\n" +
+	"\vListDevices\x12 .workspace.v1.ListDevicesRequest\x1a!.workspace.v1.ListDevicesResponse\"\x04\xc8\xf3\x18\b\x12X\n" +
 	"\vListDeleted\x12 .workspace.v1.ListDeletedRequest\x1a!.workspace.v1.ListDeletedResponse\"\x04\xc8\xf3\x18\x0e\x12L\n" +
 	"\aRestore\x12\x1c.workspace.v1.RestoreRequest\x1a\x1d.workspace.v1.RestoreResponse\"\x04\xc8\xf3\x18\x0e\x12F\n" +
 	"\x05Purge\x12\x1a.workspace.v1.PurgeRequest\x1a\x1b.workspace.v1.PurgeResponse\"\x04\xc8\xf3\x18\x0eB7Z5github.com/schemo-app/proto/go/workspace/v1;workspaceb\x06proto3"
 
 var file_workspace_v1_workspace_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_workspace_v1_workspace_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_workspace_v1_workspace_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_workspace_v1_workspace_proto_goTypes = []any{
 	(WorkspaceKind)(0),            // 0: workspace.v1.WorkspaceKind
 	(WorkspaceVisibility)(0),      // 1: workspace.v1.WorkspaceVisibility
@@ -2057,26 +2338,30 @@ var file_workspace_v1_workspace_proto_goTypes = []any{
 	(*GetResponse)(nil),           // 12: workspace.v1.GetResponse
 	(*ListRequest)(nil),           // 13: workspace.v1.ListRequest
 	(*ListResponse)(nil),          // 14: workspace.v1.ListResponse
-	(*ListDeletedRequest)(nil),    // 15: workspace.v1.ListDeletedRequest
-	(*ListDeletedResponse)(nil),   // 16: workspace.v1.ListDeletedResponse
-	(*RestoreRequest)(nil),        // 17: workspace.v1.RestoreRequest
-	(*RestoreResponse)(nil),       // 18: workspace.v1.RestoreResponse
-	(*PurgeRequest)(nil),          // 19: workspace.v1.PurgeRequest
-	(*PurgeResponse)(nil),         // 20: workspace.v1.PurgeResponse
-	(*v1.RoleRef)(nil),            // 21: common.v1.RoleRef
-	(*timestamppb.Timestamp)(nil), // 22: google.protobuf.Timestamp
+	(*ListDevicesRequest)(nil),    // 15: workspace.v1.ListDevicesRequest
+	(*SyncedDevice)(nil),          // 16: workspace.v1.SyncedDevice
+	(*ListDevicesResponse)(nil),   // 17: workspace.v1.ListDevicesResponse
+	(*ListDeletedRequest)(nil),    // 18: workspace.v1.ListDeletedRequest
+	(*ListDeletedResponse)(nil),   // 19: workspace.v1.ListDeletedResponse
+	(*RestoreRequest)(nil),        // 20: workspace.v1.RestoreRequest
+	(*RestoreResponse)(nil),       // 21: workspace.v1.RestoreResponse
+	(*PurgeRequest)(nil),          // 22: workspace.v1.PurgeRequest
+	(*PurgeResponse)(nil),         // 23: workspace.v1.PurgeResponse
+	(*v1.RoleRef)(nil),            // 24: common.v1.RoleRef
+	(*timestamppb.Timestamp)(nil), // 25: google.protobuf.Timestamp
+	(*v1.Person)(nil),             // 26: common.v1.Person
 }
 var file_workspace_v1_workspace_proto_depIdxs = []int32{
 	0,  // 0: workspace.v1.Workspace.kind:type_name -> workspace.v1.WorkspaceKind
 	1,  // 1: workspace.v1.Workspace.visibility:type_name -> workspace.v1.WorkspaceVisibility
-	21, // 2: workspace.v1.Workspace.role:type_name -> common.v1.RoleRef
+	24, // 2: workspace.v1.Workspace.role:type_name -> common.v1.RoleRef
 	3,  // 3: workspace.v1.Workspace.can:type_name -> workspace.v1.WorkspaceCan
 	4,  // 4: workspace.v1.Workspace.counts:type_name -> workspace.v1.WorkspaceCounts
-	22, // 5: workspace.v1.Workspace.last_sync_at:type_name -> google.protobuf.Timestamp
-	22, // 6: workspace.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
-	22, // 7: workspace.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
-	22, // 8: workspace.v1.Workspace.deleted_at:type_name -> google.protobuf.Timestamp
-	22, // 9: workspace.v1.Workspace.purge_at:type_name -> google.protobuf.Timestamp
+	25, // 5: workspace.v1.Workspace.last_sync_at:type_name -> google.protobuf.Timestamp
+	25, // 6: workspace.v1.Workspace.created_at:type_name -> google.protobuf.Timestamp
+	25, // 7: workspace.v1.Workspace.updated_at:type_name -> google.protobuf.Timestamp
+	25, // 8: workspace.v1.Workspace.deleted_at:type_name -> google.protobuf.Timestamp
+	25, // 9: workspace.v1.Workspace.purge_at:type_name -> google.protobuf.Timestamp
 	0,  // 10: workspace.v1.CreateRequest.kind:type_name -> workspace.v1.WorkspaceKind
 	1,  // 11: workspace.v1.CreateRequest.visibility:type_name -> workspace.v1.WorkspaceVisibility
 	2,  // 12: workspace.v1.CreateResponse.workspace:type_name -> workspace.v1.Workspace
@@ -2085,29 +2370,34 @@ var file_workspace_v1_workspace_proto_depIdxs = []int32{
 	2,  // 15: workspace.v1.UpdateResponse.workspace:type_name -> workspace.v1.Workspace
 	2,  // 16: workspace.v1.GetResponse.workspace:type_name -> workspace.v1.Workspace
 	2,  // 17: workspace.v1.ListResponse.workspaces:type_name -> workspace.v1.Workspace
-	2,  // 18: workspace.v1.ListDeletedResponse.workspaces:type_name -> workspace.v1.Workspace
-	2,  // 19: workspace.v1.RestoreResponse.workspace:type_name -> workspace.v1.Workspace
-	5,  // 20: workspace.v1.WorkspaceService.Create:input_type -> workspace.v1.CreateRequest
-	7,  // 21: workspace.v1.WorkspaceService.Update:input_type -> workspace.v1.UpdateRequest
-	9,  // 22: workspace.v1.WorkspaceService.Delete:input_type -> workspace.v1.DeleteRequest
-	11, // 23: workspace.v1.WorkspaceService.Get:input_type -> workspace.v1.GetRequest
-	13, // 24: workspace.v1.WorkspaceService.List:input_type -> workspace.v1.ListRequest
-	15, // 25: workspace.v1.WorkspaceService.ListDeleted:input_type -> workspace.v1.ListDeletedRequest
-	17, // 26: workspace.v1.WorkspaceService.Restore:input_type -> workspace.v1.RestoreRequest
-	19, // 27: workspace.v1.WorkspaceService.Purge:input_type -> workspace.v1.PurgeRequest
-	6,  // 28: workspace.v1.WorkspaceService.Create:output_type -> workspace.v1.CreateResponse
-	8,  // 29: workspace.v1.WorkspaceService.Update:output_type -> workspace.v1.UpdateResponse
-	10, // 30: workspace.v1.WorkspaceService.Delete:output_type -> workspace.v1.DeleteResponse
-	12, // 31: workspace.v1.WorkspaceService.Get:output_type -> workspace.v1.GetResponse
-	14, // 32: workspace.v1.WorkspaceService.List:output_type -> workspace.v1.ListResponse
-	16, // 33: workspace.v1.WorkspaceService.ListDeleted:output_type -> workspace.v1.ListDeletedResponse
-	18, // 34: workspace.v1.WorkspaceService.Restore:output_type -> workspace.v1.RestoreResponse
-	20, // 35: workspace.v1.WorkspaceService.Purge:output_type -> workspace.v1.PurgeResponse
-	28, // [28:36] is the sub-list for method output_type
-	20, // [20:28] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	26, // 18: workspace.v1.SyncedDevice.person:type_name -> common.v1.Person
+	25, // 19: workspace.v1.SyncedDevice.pulled_at:type_name -> google.protobuf.Timestamp
+	16, // 20: workspace.v1.ListDevicesResponse.devices:type_name -> workspace.v1.SyncedDevice
+	2,  // 21: workspace.v1.ListDeletedResponse.workspaces:type_name -> workspace.v1.Workspace
+	2,  // 22: workspace.v1.RestoreResponse.workspace:type_name -> workspace.v1.Workspace
+	5,  // 23: workspace.v1.WorkspaceService.Create:input_type -> workspace.v1.CreateRequest
+	7,  // 24: workspace.v1.WorkspaceService.Update:input_type -> workspace.v1.UpdateRequest
+	9,  // 25: workspace.v1.WorkspaceService.Delete:input_type -> workspace.v1.DeleteRequest
+	11, // 26: workspace.v1.WorkspaceService.Get:input_type -> workspace.v1.GetRequest
+	13, // 27: workspace.v1.WorkspaceService.List:input_type -> workspace.v1.ListRequest
+	15, // 28: workspace.v1.WorkspaceService.ListDevices:input_type -> workspace.v1.ListDevicesRequest
+	18, // 29: workspace.v1.WorkspaceService.ListDeleted:input_type -> workspace.v1.ListDeletedRequest
+	20, // 30: workspace.v1.WorkspaceService.Restore:input_type -> workspace.v1.RestoreRequest
+	22, // 31: workspace.v1.WorkspaceService.Purge:input_type -> workspace.v1.PurgeRequest
+	6,  // 32: workspace.v1.WorkspaceService.Create:output_type -> workspace.v1.CreateResponse
+	8,  // 33: workspace.v1.WorkspaceService.Update:output_type -> workspace.v1.UpdateResponse
+	10, // 34: workspace.v1.WorkspaceService.Delete:output_type -> workspace.v1.DeleteResponse
+	12, // 35: workspace.v1.WorkspaceService.Get:output_type -> workspace.v1.GetResponse
+	14, // 36: workspace.v1.WorkspaceService.List:output_type -> workspace.v1.ListResponse
+	17, // 37: workspace.v1.WorkspaceService.ListDevices:output_type -> workspace.v1.ListDevicesResponse
+	19, // 38: workspace.v1.WorkspaceService.ListDeleted:output_type -> workspace.v1.ListDeletedResponse
+	21, // 39: workspace.v1.WorkspaceService.Restore:output_type -> workspace.v1.RestoreResponse
+	23, // 40: workspace.v1.WorkspaceService.Purge:output_type -> workspace.v1.PurgeResponse
+	32, // [32:41] is the sub-list for method output_type
+	23, // [23:32] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_workspace_v1_workspace_proto_init() }
@@ -2122,7 +2412,7 @@ func file_workspace_v1_workspace_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_workspace_v1_workspace_proto_rawDesc), len(file_workspace_v1_workspace_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   19,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

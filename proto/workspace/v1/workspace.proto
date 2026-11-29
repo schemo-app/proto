@@ -30,6 +30,12 @@ service WorkspaceService {
     option (common.v1.access) = ACCESS_ORG_READ;
   }
 
+  // ListDevices returns the devices that pull the spaces List returns, each with how far it has
+  // got.
+  rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse) {
+    option (common.v1.access) = ACCESS_ORG_READ;
+  }
+
   // ListDeleted returns the deleted workspaces the caller may restore, across every org they are
   // in, newest deletion first.
   rpc ListDeleted(ListDeletedRequest) returns (ListDeletedResponse) {
@@ -180,6 +186,28 @@ message ListResponse {
   string next_page_token = 2;
 
   string own_org_id = 3;
+}
+
+message ListDevicesRequest {
+  string org_id = 1;
+}
+
+// A device's place in one space's changes.
+message SyncedDevice {
+  string workspace_id = 1;
+  common.v1.Person person = 2;
+  string device_name = 3;
+  string platform = 4;
+
+  // When the device last asked the space for changes.
+  google.protobuf.Timestamp pulled_at = 5;
+
+  // Changes it has not received have waited for it longer than a day.
+  bool lagging = 6;
+}
+
+message ListDevicesResponse {
+  repeated SyncedDevice devices = 1;
 }
 
 message ListDeletedRequest {}

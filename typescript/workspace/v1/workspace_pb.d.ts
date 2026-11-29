@@ -4,7 +4,7 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { RoleRef } from "../../common/v1/people_pb.js";
+import type { Person, RoleRef } from "../../common/v1/people_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 
 /**
@@ -423,6 +423,85 @@ export declare type ListResponse = Message<"workspace.v1.ListResponse"> & {
 export declare const ListResponseSchema: GenMessage<ListResponse>;
 
 /**
+ * @generated from message workspace.v1.ListDevicesRequest
+ */
+export declare type ListDevicesRequest = Message<"workspace.v1.ListDevicesRequest"> & {
+  /**
+   * @generated from field: string org_id = 1;
+   */
+  orgId: string;
+};
+
+/**
+ * Describes the message workspace.v1.ListDevicesRequest.
+ * Use `create(ListDevicesRequestSchema)` to create a new message.
+ */
+export declare const ListDevicesRequestSchema: GenMessage<ListDevicesRequest>;
+
+/**
+ * A device's place in one space's changes.
+ *
+ * @generated from message workspace.v1.SyncedDevice
+ */
+export declare type SyncedDevice = Message<"workspace.v1.SyncedDevice"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: common.v1.Person person = 2;
+   */
+  person?: Person | undefined;
+
+  /**
+   * @generated from field: string device_name = 3;
+   */
+  deviceName: string;
+
+  /**
+   * @generated from field: string platform = 4;
+   */
+  platform: string;
+
+  /**
+   * When the device last asked the space for changes.
+   *
+   * @generated from field: google.protobuf.Timestamp pulled_at = 5;
+   */
+  pulledAt?: Timestamp | undefined;
+
+  /**
+   * Changes it has not received have waited for it longer than a day.
+   *
+   * @generated from field: bool lagging = 6;
+   */
+  lagging: boolean;
+};
+
+/**
+ * Describes the message workspace.v1.SyncedDevice.
+ * Use `create(SyncedDeviceSchema)` to create a new message.
+ */
+export declare const SyncedDeviceSchema: GenMessage<SyncedDevice>;
+
+/**
+ * @generated from message workspace.v1.ListDevicesResponse
+ */
+export declare type ListDevicesResponse = Message<"workspace.v1.ListDevicesResponse"> & {
+  /**
+   * @generated from field: repeated workspace.v1.SyncedDevice devices = 1;
+   */
+  devices: SyncedDevice[];
+};
+
+/**
+ * Describes the message workspace.v1.ListDevicesResponse.
+ * Use `create(ListDevicesResponseSchema)` to create a new message.
+ */
+export declare const ListDevicesResponseSchema: GenMessage<ListDevicesResponse>;
+
+/**
  * @generated from message workspace.v1.ListDeletedRequest
  */
 export declare type ListDeletedRequest = Message<"workspace.v1.ListDeletedRequest"> & {
@@ -616,6 +695,17 @@ export declare const WorkspaceService: GenService<{
     methodKind: "unary";
     input: typeof ListRequestSchema;
     output: typeof ListResponseSchema;
+  },
+  /**
+   * ListDevices returns the devices that pull the spaces List returns, each with how far it has
+   * got.
+   *
+   * @generated from rpc workspace.v1.WorkspaceService.ListDevices
+   */
+  listDevices: {
+    methodKind: "unary";
+    input: typeof ListDevicesRequestSchema;
+    output: typeof ListDevicesResponseSchema;
   },
   /**
    * ListDeleted returns the deleted workspaces the caller may restore, across every org they are
