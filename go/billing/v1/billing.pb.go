@@ -71,11 +71,9 @@ type SubscriptionStatus int32
 const (
 	SubscriptionStatus_SUBSCRIPTION_STATUS_UNSPECIFIED SubscriptionStatus = 0
 	SubscriptionStatus_SUBSCRIPTION_STATUS_ACTIVE      SubscriptionStatus = 1
-	// The last renewal charge failed. The plan still applies until the period ends.
-	SubscriptionStatus_SUBSCRIPTION_STATUS_PAST_DUE SubscriptionStatus = 2
-	// Cancelled by the customer. It stays in force until the period ends and does not renew.
-	SubscriptionStatus_SUBSCRIPTION_STATUS_CANCELED SubscriptionStatus = 3
-	SubscriptionStatus_SUBSCRIPTION_STATUS_EXPIRED  SubscriptionStatus = 4
+	SubscriptionStatus_SUBSCRIPTION_STATUS_PAST_DUE    SubscriptionStatus = 2
+	SubscriptionStatus_SUBSCRIPTION_STATUS_CANCELED    SubscriptionStatus = 3
+	SubscriptionStatus_SUBSCRIPTION_STATUS_EXPIRED     SubscriptionStatus = 4
 )
 
 // Enum value maps for SubscriptionStatus.
@@ -124,6 +122,7 @@ const (
 	PaymentKind_PAYMENT_KIND_UNSPECIFIED PaymentKind = 0
 	PaymentKind_PAYMENT_KIND_INITIAL     PaymentKind = 1
 	PaymentKind_PAYMENT_KIND_RENEWAL     PaymentKind = 2
+	PaymentKind_PAYMENT_KIND_SEATS       PaymentKind = 3
 )
 
 // Enum value maps for PaymentKind.
@@ -132,11 +131,13 @@ var (
 		0: "PAYMENT_KIND_UNSPECIFIED",
 		1: "PAYMENT_KIND_INITIAL",
 		2: "PAYMENT_KIND_RENEWAL",
+		3: "PAYMENT_KIND_SEATS",
 	}
 	PaymentKind_value = map[string]int32{
 		"PAYMENT_KIND_UNSPECIFIED": 0,
 		"PAYMENT_KIND_INITIAL":     1,
 		"PAYMENT_KIND_RENEWAL":     2,
+		"PAYMENT_KIND_SEATS":       3,
 	}
 )
 
@@ -165,11 +166,9 @@ func (x PaymentKind) Number() protoreflect.EnumNumber {
 type PaymentStatus int32
 
 const (
-	PaymentStatus_PAYMENT_STATUS_UNSPECIFIED PaymentStatus = 0
-	PaymentStatus_PAYMENT_STATUS_CREATING    PaymentStatus = 1
-	PaymentStatus_PAYMENT_STATUS_PENDING     PaymentStatus = 2
-	// The provider needs the customer to act again, e.g. to confirm with their bank. The
-	// confirmation URL still works.
+	PaymentStatus_PAYMENT_STATUS_UNSPECIFIED     PaymentStatus = 0
+	PaymentStatus_PAYMENT_STATUS_CREATING        PaymentStatus = 1
+	PaymentStatus_PAYMENT_STATUS_PENDING         PaymentStatus = 2
 	PaymentStatus_PAYMENT_STATUS_NEEDS_ATTENTION PaymentStatus = 3
 	PaymentStatus_PAYMENT_STATUS_SUCCEEDED       PaymentStatus = 4
 	PaymentStatus_PAYMENT_STATUS_CANCELED        PaymentStatus = 5
@@ -302,6 +301,8 @@ type Subscription struct {
 	xxx_hidden_CanceledAt         *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=canceled_at,json=canceledAt,proto3"`
 	xxx_hidden_Amount             *Money                 `protobuf:"bytes,9,opt,name=amount,proto3"`
 	xxx_hidden_PaymentMethodTitle string                 `protobuf:"bytes,10,opt,name=payment_method_title,json=paymentMethodTitle,proto3"`
+	xxx_hidden_AutoRenew          bool                   `protobuf:"varint,11,opt,name=auto_renew,json=autoRenew,proto3"`
+	xxx_hidden_RenewalSeats       int32                  `protobuf:"varint,12,opt,name=renewal_seats,json=renewalSeats,proto3"`
 	unknownFields                 protoimpl.UnknownFields
 	sizeCache                     protoimpl.SizeCache
 }
@@ -401,6 +402,20 @@ func (x *Subscription) GetPaymentMethodTitle() string {
 	return ""
 }
 
+func (x *Subscription) GetAutoRenew() bool {
+	if x != nil {
+		return x.xxx_hidden_AutoRenew
+	}
+	return false
+}
+
+func (x *Subscription) GetRenewalSeats() int32 {
+	if x != nil {
+		return x.xxx_hidden_RenewalSeats
+	}
+	return 0
+}
+
 func (x *Subscription) SetId(v string) {
 	x.xxx_hidden_Id = v
 }
@@ -439,6 +454,14 @@ func (x *Subscription) SetAmount(v *Money) {
 
 func (x *Subscription) SetPaymentMethodTitle(v string) {
 	x.xxx_hidden_PaymentMethodTitle = v
+}
+
+func (x *Subscription) SetAutoRenew(v bool) {
+	x.xxx_hidden_AutoRenew = v
+}
+
+func (x *Subscription) SetRenewalSeats(v int32) {
+	x.xxx_hidden_RenewalSeats = v
 }
 
 func (x *Subscription) HasCurrentPeriodEnd() bool {
@@ -488,17 +511,18 @@ func (x *Subscription) ClearAmount() {
 type Subscription_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Id               string
-	Tier             string
-	Period           BillingPeriod
-	Seats            int32
-	Status           SubscriptionStatus
-	CurrentPeriodEnd *timestamppb.Timestamp
-	NextChargeAt     *timestamppb.Timestamp
-	CanceledAt       *timestamppb.Timestamp
-	// The renewal price. It does not change when the public price list does.
+	Id                 string
+	Tier               string
+	Period             BillingPeriod
+	Seats              int32
+	Status             SubscriptionStatus
+	CurrentPeriodEnd   *timestamppb.Timestamp
+	NextChargeAt       *timestamppb.Timestamp
+	CanceledAt         *timestamppb.Timestamp
 	Amount             *Money
 	PaymentMethodTitle string
+	AutoRenew          bool
+	RenewalSeats       int32
 }
 
 func (b0 Subscription_builder) Build() *Subscription {
@@ -515,6 +539,8 @@ func (b0 Subscription_builder) Build() *Subscription {
 	x.xxx_hidden_CanceledAt = b.CanceledAt
 	x.xxx_hidden_Amount = b.Amount
 	x.xxx_hidden_PaymentMethodTitle = b.PaymentMethodTitle
+	x.xxx_hidden_AutoRenew = b.AutoRenew
+	x.xxx_hidden_RenewalSeats = b.RenewalSeats
 	return m0
 }
 
@@ -897,18 +923,13 @@ func (x *Offer) ClearTotalAmount() {
 type Offer_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Tier   string
-	Period BillingPeriod
-	Amount *Money
-	Seats  int32
-	// The price of each seat beyond the included ones, per period. Unset when seats are not sold
-	// separately.
-	SeatAmount *Money
-	// For a quote: what the org would pay and how many seats it would hold, from its current
-	// membership. Informational; checkout checks again atomically.
-	TotalAmount *Money
-	TotalSeats  int32
-	// A domain refusal code when the org's current usage cannot fit this offer. Empty when it fits.
+	Tier            string
+	Period          BillingPeriod
+	Amount          *Money
+	Seats           int32
+	SeatAmount      *Money
+	TotalAmount     *Money
+	TotalSeats      int32
 	UnavailableCode string
 }
 
@@ -933,6 +954,7 @@ type SubscribeRequest struct {
 	xxx_hidden_Tier           string                 `protobuf:"bytes,2,opt,name=tier,proto3"`
 	xxx_hidden_Period         BillingPeriod          `protobuf:"varint,3,opt,name=period,proto3,enum=billing.v1.BillingPeriod"`
 	xxx_hidden_IdempotencyKey string                 `protobuf:"bytes,4,opt,name=idempotency_key,json=idempotencyKey,proto3"`
+	xxx_hidden_Seats          int32                  `protobuf:"varint,5,opt,name=seats,proto3"`
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
 }
@@ -990,6 +1012,13 @@ func (x *SubscribeRequest) GetIdempotencyKey() string {
 	return ""
 }
 
+func (x *SubscribeRequest) GetSeats() int32 {
+	if x != nil {
+		return x.xxx_hidden_Seats
+	}
+	return 0
+}
+
 func (x *SubscribeRequest) SetOrgId(v string) {
 	x.xxx_hidden_OrgId = v
 }
@@ -1006,14 +1035,18 @@ func (x *SubscribeRequest) SetIdempotencyKey(v string) {
 	x.xxx_hidden_IdempotencyKey = v
 }
 
+func (x *SubscribeRequest) SetSeats(v int32) {
+	x.xxx_hidden_Seats = v
+}
+
 type SubscribeRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	OrgId  string
-	Tier   string
-	Period BillingPeriod
-	// Client-generated UUID for purchase retries.
+	OrgId          string
+	Tier           string
+	Period         BillingPeriod
 	IdempotencyKey string
+	Seats          int32
 }
 
 func (b0 SubscribeRequest_builder) Build() *SubscribeRequest {
@@ -1024,6 +1057,7 @@ func (b0 SubscribeRequest_builder) Build() *SubscribeRequest {
 	x.xxx_hidden_Tier = b.Tier
 	x.xxx_hidden_Period = b.Period
 	x.xxx_hidden_IdempotencyKey = b.IdempotencyKey
+	x.xxx_hidden_Seats = b.Seats
 	return m0
 }
 
@@ -1131,8 +1165,7 @@ func (x *SubscribeResponse) ClearSubscription() {
 type SubscribeResponse_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	PaymentId string
-	// The provider's checkout page. Empty when the saved card was charged at once.
+	PaymentId       string
 	ConfirmationUrl string
 	Amount          *Money
 	// Set when the payment went through at once and the subscription is already extended.
@@ -1313,12 +1346,9 @@ func (x *GetPaymentStatusResponse) ClearSubscription() {
 type GetPaymentStatusResponse_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Payment *Payment
-	// Set once the payment has succeeded and the subscription is updated.
+	Payment      *Payment
 	Subscription *Subscription
-	// True when the payment goes through the sandbox provider, which `CompleteSandboxPayment`
-	// settles instead of a bank.
-	Sandbox bool
+	Sandbox      bool
 }
 
 func (b0 GetPaymentStatusResponse_builder) Build() *GetPaymentStatusResponse {
@@ -1966,7 +1996,6 @@ func (x *ListOffersRequest) SetOrgId(v string) {
 type ListOffersRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Empty returns the public price list. An org id returns offers quoted for that org.
 	OrgId string
 }
 
@@ -2038,8 +2067,7 @@ func (x *ListOffersResponse) SetPriceVersion(v string) {
 type ListOffersResponse_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Offers []*Offer
-	// The version of the price list new purchases are made under.
+	Offers       []*Offer
 	PriceVersion string
 }
 
@@ -2238,8 +2266,7 @@ type CompleteSandboxPaymentRequest_builder struct {
 
 	OrgId     string
 	PaymentId string
-	// True settles the payment, false refuses it.
-	Paid bool
+	Paid      bool
 }
 
 func (b0 CompleteSandboxPaymentRequest_builder) Build() *CompleteSandboxPaymentRequest {
@@ -2332,8 +2359,7 @@ func (x *CompleteSandboxPaymentResponse) ClearSubscription() {
 type CompleteSandboxPaymentResponse_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Payment *Payment
-	// Set when the payment was settled and the subscription is updated.
+	Payment      *Payment
 	Subscription *Subscription
 }
 
@@ -2354,7 +2380,7 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"billing.v1\x1a\x16common/v1/access.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"F\n" +
 	"\x05Money\x12!\n" +
 	"\famount_minor\x18\x01 \x01(\x03R\vamountMinor\x12\x1a\n" +
-	"\bcurrency\x18\x02 \x01(\tR\bcurrency\"\xd9\x03\n" +
+	"\bcurrency\x18\x02 \x01(\tR\bcurrency\"\x9d\x04\n" +
 	"\fSubscription\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04tier\x18\x02 \x01(\tR\x04tier\x121\n" +
@@ -2367,7 +2393,10 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"canceledAt\x12)\n" +
 	"\x06amount\x18\t \x01(\v2\x11.billing.v1.MoneyR\x06amount\x120\n" +
 	"\x14payment_method_title\x18\n" +
-	" \x01(\tR\x12paymentMethodTitle\"\xa5\x03\n" +
+	" \x01(\tR\x12paymentMethodTitle\x12\x1d\n" +
+	"\n" +
+	"auto_renew\x18\v \x01(\bR\tautoRenew\x12#\n" +
+	"\rrenewal_seats\x18\f \x01(\x05R\frenewalSeats\"\xa5\x03\n" +
 	"\aPayment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12+\n" +
 	"\x04kind\x18\x02 \x01(\x0e2\x17.billing.v1.PaymentKindR\x04kind\x121\n" +
@@ -2391,12 +2420,13 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\ftotal_amount\x18\x06 \x01(\v2\x11.billing.v1.MoneyR\vtotalAmount\x12\x1f\n" +
 	"\vtotal_seats\x18\a \x01(\x05R\n" +
 	"totalSeats\x12)\n" +
-	"\x10unavailable_code\x18\b \x01(\tR\x0funavailableCode\"\x99\x01\n" +
+	"\x10unavailable_code\x18\b \x01(\tR\x0funavailableCode\"\xaf\x01\n" +
 	"\x10SubscribeRequest\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x12\x12\n" +
 	"\x04tier\x18\x02 \x01(\tR\x04tier\x121\n" +
 	"\x06period\x18\x03 \x01(\x0e2\x19.billing.v1.BillingPeriodR\x06period\x12'\n" +
-	"\x0fidempotency_key\x18\x04 \x01(\tR\x0eidempotencyKey\"\xc6\x01\n" +
+	"\x0fidempotency_key\x18\x04 \x01(\tR\x0eidempotencyKey\x12\x14\n" +
+	"\x05seats\x18\x05 \x01(\x05R\x05seats\"\xc6\x01\n" +
 	"\x11SubscribeResponse\x12\x1d\n" +
 	"\n" +
 	"payment_id\x18\x01 \x01(\tR\tpaymentId\x12)\n" +
@@ -2463,11 +2493,12 @@ const file_billing_v1_billing_proto_rawDesc = "" +
 	"\x1aSUBSCRIPTION_STATUS_ACTIVE\x10\x01\x12 \n" +
 	"\x1cSUBSCRIPTION_STATUS_PAST_DUE\x10\x02\x12 \n" +
 	"\x1cSUBSCRIPTION_STATUS_CANCELED\x10\x03\x12\x1f\n" +
-	"\x1bSUBSCRIPTION_STATUS_EXPIRED\x10\x04*_\n" +
+	"\x1bSUBSCRIPTION_STATUS_EXPIRED\x10\x04*w\n" +
 	"\vPaymentKind\x12\x1c\n" +
 	"\x18PAYMENT_KIND_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14PAYMENT_KIND_INITIAL\x10\x01\x12\x18\n" +
-	"\x14PAYMENT_KIND_RENEWAL\x10\x02*\xc7\x01\n" +
+	"\x14PAYMENT_KIND_RENEWAL\x10\x02\x12\x16\n" +
+	"\x12PAYMENT_KIND_SEATS\x10\x03*\xc7\x01\n" +
 	"\rPaymentStatus\x12\x1e\n" +
 	"\x1aPAYMENT_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17PAYMENT_STATUS_CREATING\x10\x01\x12\x1a\n" +

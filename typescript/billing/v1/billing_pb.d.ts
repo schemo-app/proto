@@ -81,8 +81,6 @@ export declare type Subscription = Message<"billing.v1.Subscription"> & {
   canceledAt?: Timestamp | undefined;
 
   /**
-   * The renewal price. It does not change when the public price list does.
-   *
    * @generated from field: billing.v1.Money amount = 9;
    */
   amount?: Money | undefined;
@@ -91,6 +89,16 @@ export declare type Subscription = Message<"billing.v1.Subscription"> & {
    * @generated from field: string payment_method_title = 10;
    */
   paymentMethodTitle: string;
+
+  /**
+   * @generated from field: bool auto_renew = 11;
+   */
+  autoRenew: boolean;
+
+  /**
+   * @generated from field: int32 renewal_seats = 12;
+   */
+  renewalSeats: number;
 };
 
 /**
@@ -185,17 +193,11 @@ export declare type Offer = Message<"billing.v1.Offer"> & {
   seats: number;
 
   /**
-   * The price of each seat beyond the included ones, per period. Unset when seats are not sold
-   * separately.
-   *
    * @generated from field: billing.v1.Money seat_amount = 5;
    */
   seatAmount?: Money | undefined;
 
   /**
-   * For a quote: what the org would pay and how many seats it would hold, from its current
-   * membership. Informational; checkout checks again atomically.
-   *
    * @generated from field: billing.v1.Money total_amount = 6;
    */
   totalAmount?: Money | undefined;
@@ -206,8 +208,6 @@ export declare type Offer = Message<"billing.v1.Offer"> & {
   totalSeats: number;
 
   /**
-   * A domain refusal code when the org's current usage cannot fit this offer. Empty when it fits.
-   *
    * @generated from field: string unavailable_code = 8;
    */
   unavailableCode: string;
@@ -239,11 +239,14 @@ export declare type SubscribeRequest = Message<"billing.v1.SubscribeRequest"> & 
   period: BillingPeriod;
 
   /**
-   * Client-generated UUID for purchase retries.
-   *
    * @generated from field: string idempotency_key = 4;
    */
   idempotencyKey: string;
+
+  /**
+   * @generated from field: int32 seats = 5;
+   */
+  seats: number;
 };
 
 /**
@@ -262,8 +265,6 @@ export declare type SubscribeResponse = Message<"billing.v1.SubscribeResponse"> 
   paymentId: string;
 
   /**
-   * The provider's checkout page. Empty when the saved card was charged at once.
-   *
    * @generated from field: string confirmation_url = 2;
    */
   confirmationUrl: string;
@@ -318,16 +319,11 @@ export declare type GetPaymentStatusResponse = Message<"billing.v1.GetPaymentSta
   payment?: Payment | undefined;
 
   /**
-   * Set once the payment has succeeded and the subscription is updated.
-   *
    * @generated from field: billing.v1.Subscription subscription = 2;
    */
   subscription?: Subscription | undefined;
 
   /**
-   * True when the payment goes through the sandbox provider, which `CompleteSandboxPayment`
-   * settles instead of a bank.
-   *
    * @generated from field: bool sandbox = 3;
    */
   sandbox: boolean;
@@ -507,8 +503,6 @@ export declare const ListPaymentsResponseSchema: GenMessage<ListPaymentsResponse
  */
 export declare type ListOffersRequest = Message<"billing.v1.ListOffersRequest"> & {
   /**
-   * Empty returns the public price list. An org id returns offers quoted for that org.
-   *
    * @generated from field: string org_id = 1;
    */
   orgId: string;
@@ -530,8 +524,6 @@ export declare type ListOffersResponse = Message<"billing.v1.ListOffersResponse"
   offers: Offer[];
 
   /**
-   * The version of the price list new purchases are made under.
-   *
    * @generated from field: string price_version = 2;
    */
   priceVersion: string;
@@ -590,8 +582,6 @@ export declare type CompleteSandboxPaymentRequest = Message<"billing.v1.Complete
   paymentId: string;
 
   /**
-   * True settles the payment, false refuses it.
-   *
    * @generated from field: bool paid = 3;
    */
   paid: boolean;
@@ -613,8 +603,6 @@ export declare type CompleteSandboxPaymentResponse = Message<"billing.v1.Complet
   payment?: Payment | undefined;
 
   /**
-   * Set when the payment was settled and the subscription is updated.
-   *
    * @generated from field: billing.v1.Subscription subscription = 2;
    */
   subscription?: Subscription | undefined;
@@ -666,15 +654,11 @@ export enum SubscriptionStatus {
   ACTIVE = 1,
 
   /**
-   * The last renewal charge failed. The plan still applies until the period ends.
-   *
    * @generated from enum value: SUBSCRIPTION_STATUS_PAST_DUE = 2;
    */
   PAST_DUE = 2,
 
   /**
-   * Cancelled by the customer. It stays in force until the period ends and does not renew.
-   *
    * @generated from enum value: SUBSCRIPTION_STATUS_CANCELED = 3;
    */
   CANCELED = 3,
@@ -708,6 +692,11 @@ export enum PaymentKind {
    * @generated from enum value: PAYMENT_KIND_RENEWAL = 2;
    */
   RENEWAL = 2,
+
+  /**
+   * @generated from enum value: PAYMENT_KIND_SEATS = 3;
+   */
+  SEATS = 3,
 }
 
 /**
@@ -735,9 +724,6 @@ export enum PaymentStatus {
   PENDING = 2,
 
   /**
-   * The provider needs the customer to act again, e.g. to confirm with their bank. The
-   * confirmation URL still works.
-   *
    * @generated from enum value: PAYMENT_STATUS_NEEDS_ATTENTION = 3;
    */
   NEEDS_ATTENTION = 3,

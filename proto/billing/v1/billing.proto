@@ -59,11 +59,7 @@ enum BillingPeriod {
 enum SubscriptionStatus {
   SUBSCRIPTION_STATUS_UNSPECIFIED = 0;
   SUBSCRIPTION_STATUS_ACTIVE = 1;
-
-  // The last renewal charge failed. The plan still applies until the period ends.
   SUBSCRIPTION_STATUS_PAST_DUE = 2;
-
-  // Cancelled by the customer. It stays in force until the period ends and does not renew.
   SUBSCRIPTION_STATUS_CANCELED = 3;
   SUBSCRIPTION_STATUS_EXPIRED = 4;
 }
@@ -73,6 +69,7 @@ enum PaymentKind {
 
   PAYMENT_KIND_INITIAL = 1;
   PAYMENT_KIND_RENEWAL = 2;
+  PAYMENT_KIND_SEATS = 3;
 }
 
 enum PaymentStatus {
@@ -82,8 +79,6 @@ enum PaymentStatus {
 
   PAYMENT_STATUS_PENDING = 2;
 
-  // The provider needs the customer to act again, e.g. to confirm with their bank. The
-  // confirmation URL still works.
   PAYMENT_STATUS_NEEDS_ATTENTION = 3;
 
   PAYMENT_STATUS_SUCCEEDED = 4;
@@ -112,10 +107,13 @@ message Subscription {
   google.protobuf.Timestamp next_charge_at = 7;
   google.protobuf.Timestamp canceled_at = 8;
 
-  // The renewal price. It does not change when the public price list does.
   Money amount = 9;
 
   string payment_method_title = 10;
+
+  bool auto_renew = 11;
+
+  int32 renewal_seats = 12;
 }
 
 message Payment {
@@ -142,16 +140,11 @@ message Offer {
 
   int32 seats = 4;
 
-  // The price of each seat beyond the included ones, per period. Unset when seats are not sold
-  // separately.
   Money seat_amount = 5;
 
-  // For a quote: what the org would pay and how many seats it would hold, from its current
-  // membership. Informational; checkout checks again atomically.
   Money total_amount = 6;
   int32 total_seats = 7;
 
-  // A domain refusal code when the org's current usage cannot fit this offer. Empty when it fits.
   string unavailable_code = 8;
 }
 
@@ -162,14 +155,14 @@ message SubscribeRequest {
 
   BillingPeriod period = 3;
 
-  // Client-generated UUID for purchase retries.
   string idempotency_key = 4;
+
+  int32 seats = 5;
 }
 
 message SubscribeResponse {
   string payment_id = 1;
 
-  // The provider's checkout page. Empty when the saved card was charged at once.
   string confirmation_url = 2;
 
   Money amount = 3;
@@ -186,11 +179,8 @@ message GetPaymentStatusRequest {
 message GetPaymentStatusResponse {
   Payment payment = 1;
 
-  // Set once the payment has succeeded and the subscription is updated.
   Subscription subscription = 2;
 
-  // True when the payment goes through the sandbox provider, which `CompleteSandboxPayment`
-  // settles instead of a bank.
   bool sandbox = 3;
 }
 
@@ -240,14 +230,12 @@ message ListPaymentsResponse {
 }
 
 message ListOffersRequest {
-  // Empty returns the public price list. An org id returns offers quoted for that org.
   string org_id = 1;
 }
 
 message ListOffersResponse {
   repeated Offer offers = 1;
 
-  // The version of the price list new purchases are made under.
   string price_version = 2;
 }
 
@@ -263,13 +251,11 @@ message CompleteSandboxPaymentRequest {
   string org_id = 1;
   string payment_id = 2;
 
-  // True settles the payment, false refuses it.
   bool paid = 3;
 }
 
 message CompleteSandboxPaymentResponse {
   Payment payment = 1;
 
-  // Set when the payment was settled and the subscription is updated.
   Subscription subscription = 2;
 }
