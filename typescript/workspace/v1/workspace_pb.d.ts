@@ -477,6 +477,15 @@ export declare type SyncedDevice = Message<"workspace.v1.SyncedDevice"> & {
    * @generated from field: bool lagging = 6;
    */
   lagging: boolean;
+
+  /**
+   * The sign-in the device pulls under, the same id account.v1.Session carries. It tells apart two
+   * devices of one person that share a name and a platform, and it is the same across every space
+   * the device pulls.
+   *
+   * @generated from field: string session_id = 7;
+   */
+  sessionId: string;
 };
 
 /**

@@ -1644,6 +1644,7 @@ type SyncedDevice struct {
 	xxx_hidden_Platform    string                 `protobuf:"bytes,4,opt,name=platform,proto3"`
 	xxx_hidden_PulledAt    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=pulled_at,json=pulledAt,proto3"`
 	xxx_hidden_Lagging     bool                   `protobuf:"varint,6,opt,name=lagging,proto3"`
+	xxx_hidden_SessionId   string                 `protobuf:"bytes,7,opt,name=session_id,json=sessionId,proto3"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -1715,6 +1716,13 @@ func (x *SyncedDevice) GetLagging() bool {
 	return false
 }
 
+func (x *SyncedDevice) GetSessionId() string {
+	if x != nil {
+		return x.xxx_hidden_SessionId
+	}
+	return ""
+}
+
 func (x *SyncedDevice) SetWorkspaceId(v string) {
 	x.xxx_hidden_WorkspaceId = v
 }
@@ -1737,6 +1745,10 @@ func (x *SyncedDevice) SetPulledAt(v *timestamppb.Timestamp) {
 
 func (x *SyncedDevice) SetLagging(v bool) {
 	x.xxx_hidden_Lagging = v
+}
+
+func (x *SyncedDevice) SetSessionId(v string) {
+	x.xxx_hidden_SessionId = v
 }
 
 func (x *SyncedDevice) HasPerson() bool {
@@ -1772,6 +1784,10 @@ type SyncedDevice_builder struct {
 	PulledAt *timestamppb.Timestamp
 	// Changes it has not received have waited for it longer than a day.
 	Lagging bool
+	// The sign-in the device pulls under, the same id account.v1.Session carries. It tells apart two
+	// devices of one person that share a name and a platform, and it is the same across every space
+	// the device pulls.
+	SessionId string
 }
 
 func (b0 SyncedDevice_builder) Build() *SyncedDevice {
@@ -1784,6 +1800,7 @@ func (b0 SyncedDevice_builder) Build() *SyncedDevice {
 	x.xxx_hidden_Platform = b.Platform
 	x.xxx_hidden_PulledAt = b.PulledAt
 	x.xxx_hidden_Lagging = b.Lagging
+	x.xxx_hidden_SessionId = b.SessionId
 	return m0
 }
 
@@ -2277,7 +2294,7 @@ const file_workspace_v1_workspace_proto_rawDesc = "" +
 	"\n" +
 	"own_org_id\x18\x03 \x01(\tR\bownOrgId\"+\n" +
 	"\x12ListDevicesRequest\x12\x15\n" +
-	"\x06org_id\x18\x01 \x01(\tR\x05orgId\"\xec\x01\n" +
+	"\x06org_id\x18\x01 \x01(\tR\x05orgId\"\x8b\x02\n" +
 	"\fSyncedDevice\x12!\n" +
 	"\fworkspace_id\x18\x01 \x01(\tR\vworkspaceId\x12)\n" +
 	"\x06person\x18\x02 \x01(\v2\x11.common.v1.PersonR\x06person\x12\x1f\n" +
@@ -2285,7 +2302,9 @@ const file_workspace_v1_workspace_proto_rawDesc = "" +
 	"deviceName\x12\x1a\n" +
 	"\bplatform\x18\x04 \x01(\tR\bplatform\x127\n" +
 	"\tpulled_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\bpulledAt\x12\x18\n" +
-	"\alagging\x18\x06 \x01(\bR\alagging\"K\n" +
+	"\alagging\x18\x06 \x01(\bR\alagging\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\a \x01(\tR\tsessionId\"K\n" +
 	"\x13ListDevicesResponse\x124\n" +
 	"\adevices\x18\x01 \x03(\v2\x1a.workspace.v1.SyncedDeviceR\adevices\"\x14\n" +
 	"\x12ListDeletedRequest\"u\n" +
