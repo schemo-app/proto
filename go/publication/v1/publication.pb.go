@@ -1635,6 +1635,148 @@ func (b0 EndpointOpens_builder) Build() *EndpointOpens {
 	return m0
 }
 
+type GetPublicationDocumentRequest struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_PublicationId string                 `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *GetPublicationDocumentRequest) Reset() {
+	*x = GetPublicationDocumentRequest{}
+	mi := &file_publication_v1_publication_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPublicationDocumentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPublicationDocumentRequest) ProtoMessage() {}
+
+func (x *GetPublicationDocumentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_publication_v1_publication_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetPublicationDocumentRequest) GetPublicationId() string {
+	if x != nil {
+		return x.xxx_hidden_PublicationId
+	}
+	return ""
+}
+
+func (x *GetPublicationDocumentRequest) SetPublicationId(v string) {
+	x.xxx_hidden_PublicationId = v
+}
+
+type GetPublicationDocumentRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	PublicationId string
+}
+
+func (b0 GetPublicationDocumentRequest_builder) Build() *GetPublicationDocumentRequest {
+	m0 := &GetPublicationDocumentRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_PublicationId = b.PublicationId
+	return m0
+}
+
+type GetPublicationDocumentResponse struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Publication *Publication           `protobuf:"bytes,1,opt,name=publication,proto3"`
+	xxx_hidden_Document    []byte                 `protobuf:"bytes,2,opt,name=document,proto3"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetPublicationDocumentResponse) Reset() {
+	*x = GetPublicationDocumentResponse{}
+	mi := &file_publication_v1_publication_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPublicationDocumentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPublicationDocumentResponse) ProtoMessage() {}
+
+func (x *GetPublicationDocumentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_publication_v1_publication_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetPublicationDocumentResponse) GetPublication() *Publication {
+	if x != nil {
+		return x.xxx_hidden_Publication
+	}
+	return nil
+}
+
+func (x *GetPublicationDocumentResponse) GetDocument() []byte {
+	if x != nil {
+		return x.xxx_hidden_Document
+	}
+	return nil
+}
+
+func (x *GetPublicationDocumentResponse) SetPublication(v *Publication) {
+	x.xxx_hidden_Publication = v
+}
+
+func (x *GetPublicationDocumentResponse) SetDocument(v []byte) {
+	if v == nil {
+		v = []byte{}
+	}
+	x.xxx_hidden_Document = v
+}
+
+func (x *GetPublicationDocumentResponse) HasPublication() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Publication != nil
+}
+
+func (x *GetPublicationDocumentResponse) ClearPublication() {
+	x.xxx_hidden_Publication = nil
+}
+
+type GetPublicationDocumentResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Publication *Publication
+	Document    []byte
+}
+
+func (b0 GetPublicationDocumentResponse_builder) Build() *GetPublicationDocumentResponse {
+	m0 := &GetPublicationDocumentResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Publication = b.Publication
+	x.xxx_hidden_Document = b.Document
+	return m0
+}
+
 type RestorePublicationRequest struct {
 	state                    protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_PublicationId string                 `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3"`
@@ -1645,7 +1787,7 @@ type RestorePublicationRequest struct {
 
 func (x *RestorePublicationRequest) Reset() {
 	*x = RestorePublicationRequest{}
-	mi := &file_publication_v1_publication_proto_msgTypes[14]
+	mi := &file_publication_v1_publication_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1657,7 +1799,7 @@ func (x *RestorePublicationRequest) String() string {
 func (*RestorePublicationRequest) ProtoMessage() {}
 
 func (x *RestorePublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_publication_v1_publication_proto_msgTypes[14]
+	mi := &file_publication_v1_publication_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1716,7 +1858,7 @@ type RestorePublicationResponse struct {
 
 func (x *RestorePublicationResponse) Reset() {
 	*x = RestorePublicationResponse{}
-	mi := &file_publication_v1_publication_proto_msgTypes[15]
+	mi := &file_publication_v1_publication_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1728,7 +1870,7 @@ func (x *RestorePublicationResponse) String() string {
 func (*RestorePublicationResponse) ProtoMessage() {}
 
 func (x *RestorePublicationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_publication_v1_publication_proto_msgTypes[15]
+	mi := &file_publication_v1_publication_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1875,7 +2017,12 @@ const file_publication_v1_publication_proto_rawDesc = "" +
 	"\rEndpointOpens\x12\x1f\n" +
 	"\vendpoint_id\x18\x01 \x01(\tR\n" +
 	"endpointId\x12\x14\n" +
-	"\x05opens\x18\x02 \x01(\x03R\x05opens\"^\n" +
+	"\x05opens\x18\x02 \x01(\x03R\x05opens\"F\n" +
+	"\x1dGetPublicationDocumentRequest\x12%\n" +
+	"\x0epublication_id\x18\x01 \x01(\tR\rpublicationId\"{\n" +
+	"\x1eGetPublicationDocumentResponse\x12=\n" +
+	"\vpublication\x18\x01 \x01(\v2\x1b.publication.v1.PublicationR\vpublication\x12\x1a\n" +
+	"\bdocument\x18\x02 \x01(\fR\bdocument\"^\n" +
 	"\x19RestorePublicationRequest\x12%\n" +
 	"\x0epublication_id\x18\x01 \x01(\tR\rpublicationId\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\"w\n" +
@@ -1896,45 +2043,48 @@ const file_publication_v1_publication_proto_rawDesc = "" +
 	"\x1bACTIVITY_PERIOD_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14ACTIVITY_PERIOD_WEEK\x10\x01\x12\x19\n" +
 	"\x15ACTIVITY_PERIOD_MONTH\x10\x02\x12\x18\n" +
-	"\x14ACTIVITY_PERIOD_YEAR\x10\x032\x84\x05\n" +
+	"\x14ACTIVITY_PERIOD_YEAR\x10\x032\x83\x06\n" +
 	"\x12PublicationService\x12P\n" +
 	"\aPublish\x12\x1e.publication.v1.PublishRequest\x1a\x1f.publication.v1.PublishResponse\"\x04\xc8\xf3\x18\x12\x12V\n" +
 	"\tUnpublish\x12 .publication.v1.UnpublishRequest\x1a!.publication.v1.UnpublishResponse\"\x04\xc8\xf3\x18\x12\x12h\n" +
 	"\x0fGetPublications\x12&.publication.v1.GetPublicationsRequest\x1a'.publication.v1.GetPublicationsResponse\"\x04\xc8\xf3\x18\x10\x12k\n" +
 	"\x10ListPublications\x12'.publication.v1.ListPublicationsRequest\x1a(.publication.v1.ListPublicationsResponse\"\x04\xc8\xf3\x18\x10\x12z\n" +
-	"\x15GetPublicationDetails\x12,.publication.v1.GetPublicationDetailsRequest\x1a-.publication.v1.GetPublicationDetailsResponse\"\x04\xc8\xf3\x18\x10\x12q\n" +
+	"\x15GetPublicationDetails\x12,.publication.v1.GetPublicationDetailsRequest\x1a-.publication.v1.GetPublicationDetailsResponse\"\x04\xc8\xf3\x18\x10\x12}\n" +
+	"\x16GetPublicationDocument\x12-.publication.v1.GetPublicationDocumentRequest\x1a..publication.v1.GetPublicationDocumentResponse\"\x04\xc8\xf3\x18\x10\x12q\n" +
 	"\x12RestorePublication\x12).publication.v1.RestorePublicationRequest\x1a*.publication.v1.RestorePublicationResponse\"\x04\xc8\xf3\x18\x12B;Z9github.com/schemo-app/proto/go/publication/v1;publicationb\x06proto3"
 
 var file_publication_v1_publication_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_publication_v1_publication_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_publication_v1_publication_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_publication_v1_publication_proto_goTypes = []any{
-	(Visibility)(0),                       // 0: publication.v1.Visibility
-	(PublicationStatus)(0),                // 1: publication.v1.PublicationStatus
-	(ActivityPeriod)(0),                   // 2: publication.v1.ActivityPeriod
-	(*Publication)(nil),                   // 3: publication.v1.Publication
-	(*PublicationVersion)(nil),            // 4: publication.v1.PublicationVersion
-	(*PublishRequest)(nil),                // 5: publication.v1.PublishRequest
-	(*PublishResponse)(nil),               // 6: publication.v1.PublishResponse
-	(*UnpublishRequest)(nil),              // 7: publication.v1.UnpublishRequest
-	(*UnpublishResponse)(nil),             // 8: publication.v1.UnpublishResponse
-	(*GetPublicationsRequest)(nil),        // 9: publication.v1.GetPublicationsRequest
-	(*GetPublicationsResponse)(nil),       // 10: publication.v1.GetPublicationsResponse
-	(*ListPublicationsRequest)(nil),       // 11: publication.v1.ListPublicationsRequest
-	(*ListPublicationsResponse)(nil),      // 12: publication.v1.ListPublicationsResponse
-	(*GetPublicationDetailsRequest)(nil),  // 13: publication.v1.GetPublicationDetailsRequest
-	(*GetPublicationDetailsResponse)(nil), // 14: publication.v1.GetPublicationDetailsResponse
-	(*PublicationActivity)(nil),           // 15: publication.v1.PublicationActivity
-	(*EndpointOpens)(nil),                 // 16: publication.v1.EndpointOpens
-	(*RestorePublicationRequest)(nil),     // 17: publication.v1.RestorePublicationRequest
-	(*RestorePublicationResponse)(nil),    // 18: publication.v1.RestorePublicationResponse
-	(*timestamppb.Timestamp)(nil),         // 19: google.protobuf.Timestamp
+	(Visibility)(0),                        // 0: publication.v1.Visibility
+	(PublicationStatus)(0),                 // 1: publication.v1.PublicationStatus
+	(ActivityPeriod)(0),                    // 2: publication.v1.ActivityPeriod
+	(*Publication)(nil),                    // 3: publication.v1.Publication
+	(*PublicationVersion)(nil),             // 4: publication.v1.PublicationVersion
+	(*PublishRequest)(nil),                 // 5: publication.v1.PublishRequest
+	(*PublishResponse)(nil),                // 6: publication.v1.PublishResponse
+	(*UnpublishRequest)(nil),               // 7: publication.v1.UnpublishRequest
+	(*UnpublishResponse)(nil),              // 8: publication.v1.UnpublishResponse
+	(*GetPublicationsRequest)(nil),         // 9: publication.v1.GetPublicationsRequest
+	(*GetPublicationsResponse)(nil),        // 10: publication.v1.GetPublicationsResponse
+	(*ListPublicationsRequest)(nil),        // 11: publication.v1.ListPublicationsRequest
+	(*ListPublicationsResponse)(nil),       // 12: publication.v1.ListPublicationsResponse
+	(*GetPublicationDetailsRequest)(nil),   // 13: publication.v1.GetPublicationDetailsRequest
+	(*GetPublicationDetailsResponse)(nil),  // 14: publication.v1.GetPublicationDetailsResponse
+	(*PublicationActivity)(nil),            // 15: publication.v1.PublicationActivity
+	(*EndpointOpens)(nil),                  // 16: publication.v1.EndpointOpens
+	(*GetPublicationDocumentRequest)(nil),  // 17: publication.v1.GetPublicationDocumentRequest
+	(*GetPublicationDocumentResponse)(nil), // 18: publication.v1.GetPublicationDocumentResponse
+	(*RestorePublicationRequest)(nil),      // 19: publication.v1.RestorePublicationRequest
+	(*RestorePublicationResponse)(nil),     // 20: publication.v1.RestorePublicationResponse
+	(*timestamppb.Timestamp)(nil),          // 21: google.protobuf.Timestamp
 }
 var file_publication_v1_publication_proto_depIdxs = []int32{
 	0,  // 0: publication.v1.Publication.visibility:type_name -> publication.v1.Visibility
 	1,  // 1: publication.v1.Publication.status:type_name -> publication.v1.PublicationStatus
-	19, // 2: publication.v1.Publication.published_at:type_name -> google.protobuf.Timestamp
-	19, // 3: publication.v1.Publication.updated_at:type_name -> google.protobuf.Timestamp
-	19, // 4: publication.v1.PublicationVersion.published_at:type_name -> google.protobuf.Timestamp
+	21, // 2: publication.v1.Publication.published_at:type_name -> google.protobuf.Timestamp
+	21, // 3: publication.v1.Publication.updated_at:type_name -> google.protobuf.Timestamp
+	21, // 4: publication.v1.PublicationVersion.published_at:type_name -> google.protobuf.Timestamp
 	0,  // 5: publication.v1.PublishRequest.visibility:type_name -> publication.v1.Visibility
 	3,  // 6: publication.v1.PublishResponse.publication:type_name -> publication.v1.Publication
 	3,  // 7: publication.v1.GetPublicationsResponse.publications:type_name -> publication.v1.Publication
@@ -1944,24 +2094,27 @@ var file_publication_v1_publication_proto_depIdxs = []int32{
 	4,  // 11: publication.v1.GetPublicationDetailsResponse.versions:type_name -> publication.v1.PublicationVersion
 	15, // 12: publication.v1.GetPublicationDetailsResponse.activity:type_name -> publication.v1.PublicationActivity
 	16, // 13: publication.v1.PublicationActivity.top:type_name -> publication.v1.EndpointOpens
-	3,  // 14: publication.v1.RestorePublicationResponse.publication:type_name -> publication.v1.Publication
-	5,  // 15: publication.v1.PublicationService.Publish:input_type -> publication.v1.PublishRequest
-	7,  // 16: publication.v1.PublicationService.Unpublish:input_type -> publication.v1.UnpublishRequest
-	9,  // 17: publication.v1.PublicationService.GetPublications:input_type -> publication.v1.GetPublicationsRequest
-	11, // 18: publication.v1.PublicationService.ListPublications:input_type -> publication.v1.ListPublicationsRequest
-	13, // 19: publication.v1.PublicationService.GetPublicationDetails:input_type -> publication.v1.GetPublicationDetailsRequest
-	17, // 20: publication.v1.PublicationService.RestorePublication:input_type -> publication.v1.RestorePublicationRequest
-	6,  // 21: publication.v1.PublicationService.Publish:output_type -> publication.v1.PublishResponse
-	8,  // 22: publication.v1.PublicationService.Unpublish:output_type -> publication.v1.UnpublishResponse
-	10, // 23: publication.v1.PublicationService.GetPublications:output_type -> publication.v1.GetPublicationsResponse
-	12, // 24: publication.v1.PublicationService.ListPublications:output_type -> publication.v1.ListPublicationsResponse
-	14, // 25: publication.v1.PublicationService.GetPublicationDetails:output_type -> publication.v1.GetPublicationDetailsResponse
-	18, // 26: publication.v1.PublicationService.RestorePublication:output_type -> publication.v1.RestorePublicationResponse
-	21, // [21:27] is the sub-list for method output_type
-	15, // [15:21] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	3,  // 14: publication.v1.GetPublicationDocumentResponse.publication:type_name -> publication.v1.Publication
+	3,  // 15: publication.v1.RestorePublicationResponse.publication:type_name -> publication.v1.Publication
+	5,  // 16: publication.v1.PublicationService.Publish:input_type -> publication.v1.PublishRequest
+	7,  // 17: publication.v1.PublicationService.Unpublish:input_type -> publication.v1.UnpublishRequest
+	9,  // 18: publication.v1.PublicationService.GetPublications:input_type -> publication.v1.GetPublicationsRequest
+	11, // 19: publication.v1.PublicationService.ListPublications:input_type -> publication.v1.ListPublicationsRequest
+	13, // 20: publication.v1.PublicationService.GetPublicationDetails:input_type -> publication.v1.GetPublicationDetailsRequest
+	17, // 21: publication.v1.PublicationService.GetPublicationDocument:input_type -> publication.v1.GetPublicationDocumentRequest
+	19, // 22: publication.v1.PublicationService.RestorePublication:input_type -> publication.v1.RestorePublicationRequest
+	6,  // 23: publication.v1.PublicationService.Publish:output_type -> publication.v1.PublishResponse
+	8,  // 24: publication.v1.PublicationService.Unpublish:output_type -> publication.v1.UnpublishResponse
+	10, // 25: publication.v1.PublicationService.GetPublications:output_type -> publication.v1.GetPublicationsResponse
+	12, // 26: publication.v1.PublicationService.ListPublications:output_type -> publication.v1.ListPublicationsResponse
+	14, // 27: publication.v1.PublicationService.GetPublicationDetails:output_type -> publication.v1.GetPublicationDetailsResponse
+	18, // 28: publication.v1.PublicationService.GetPublicationDocument:output_type -> publication.v1.GetPublicationDocumentResponse
+	20, // 29: publication.v1.PublicationService.RestorePublication:output_type -> publication.v1.RestorePublicationResponse
+	23, // [23:30] is the sub-list for method output_type
+	16, // [16:23] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_publication_v1_publication_proto_init() }
@@ -1976,7 +2129,7 @@ func file_publication_v1_publication_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_publication_v1_publication_proto_rawDesc), len(file_publication_v1_publication_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   16,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

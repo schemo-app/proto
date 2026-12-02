@@ -19,12 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PublicationService_Publish_FullMethodName               = "/publication.v1.PublicationService/Publish"
-	PublicationService_Unpublish_FullMethodName             = "/publication.v1.PublicationService/Unpublish"
-	PublicationService_GetPublications_FullMethodName       = "/publication.v1.PublicationService/GetPublications"
-	PublicationService_ListPublications_FullMethodName      = "/publication.v1.PublicationService/ListPublications"
-	PublicationService_GetPublicationDetails_FullMethodName = "/publication.v1.PublicationService/GetPublicationDetails"
-	PublicationService_RestorePublication_FullMethodName    = "/publication.v1.PublicationService/RestorePublication"
+	PublicationService_Publish_FullMethodName                = "/publication.v1.PublicationService/Publish"
+	PublicationService_Unpublish_FullMethodName              = "/publication.v1.PublicationService/Unpublish"
+	PublicationService_GetPublications_FullMethodName        = "/publication.v1.PublicationService/GetPublications"
+	PublicationService_ListPublications_FullMethodName       = "/publication.v1.PublicationService/ListPublications"
+	PublicationService_GetPublicationDetails_FullMethodName  = "/publication.v1.PublicationService/GetPublicationDetails"
+	PublicationService_GetPublicationDocument_FullMethodName = "/publication.v1.PublicationService/GetPublicationDocument"
+	PublicationService_RestorePublication_FullMethodName     = "/publication.v1.PublicationService/RestorePublication"
 )
 
 // PublicationServiceClient is the client API for PublicationService service.
@@ -39,6 +40,7 @@ type PublicationServiceClient interface {
 	GetPublications(ctx context.Context, in *GetPublicationsRequest, opts ...grpc.CallOption) (*GetPublicationsResponse, error)
 	ListPublications(ctx context.Context, in *ListPublicationsRequest, opts ...grpc.CallOption) (*ListPublicationsResponse, error)
 	GetPublicationDetails(ctx context.Context, in *GetPublicationDetailsRequest, opts ...grpc.CallOption) (*GetPublicationDetailsResponse, error)
+	GetPublicationDocument(ctx context.Context, in *GetPublicationDocumentRequest, opts ...grpc.CallOption) (*GetPublicationDocumentResponse, error)
 	// Restores a previous document as a new revision.
 	RestorePublication(ctx context.Context, in *RestorePublicationRequest, opts ...grpc.CallOption) (*RestorePublicationResponse, error)
 }
@@ -101,6 +103,16 @@ func (c *publicationServiceClient) GetPublicationDetails(ctx context.Context, in
 	return out, nil
 }
 
+func (c *publicationServiceClient) GetPublicationDocument(ctx context.Context, in *GetPublicationDocumentRequest, opts ...grpc.CallOption) (*GetPublicationDocumentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPublicationDocumentResponse)
+	err := c.cc.Invoke(ctx, PublicationService_GetPublicationDocument_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *publicationServiceClient) RestorePublication(ctx context.Context, in *RestorePublicationRequest, opts ...grpc.CallOption) (*RestorePublicationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RestorePublicationResponse)
@@ -123,6 +135,7 @@ type PublicationServiceServer interface {
 	GetPublications(context.Context, *GetPublicationsRequest) (*GetPublicationsResponse, error)
 	ListPublications(context.Context, *ListPublicationsRequest) (*ListPublicationsResponse, error)
 	GetPublicationDetails(context.Context, *GetPublicationDetailsRequest) (*GetPublicationDetailsResponse, error)
+	GetPublicationDocument(context.Context, *GetPublicationDocumentRequest) (*GetPublicationDocumentResponse, error)
 	// Restores a previous document as a new revision.
 	RestorePublication(context.Context, *RestorePublicationRequest) (*RestorePublicationResponse, error)
 	mustEmbedUnimplementedPublicationServiceServer()
@@ -149,6 +162,9 @@ func (UnimplementedPublicationServiceServer) ListPublications(context.Context, *
 }
 func (UnimplementedPublicationServiceServer) GetPublicationDetails(context.Context, *GetPublicationDetailsRequest) (*GetPublicationDetailsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPublicationDetails not implemented")
+}
+func (UnimplementedPublicationServiceServer) GetPublicationDocument(context.Context, *GetPublicationDocumentRequest) (*GetPublicationDocumentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPublicationDocument not implemented")
 }
 func (UnimplementedPublicationServiceServer) RestorePublication(context.Context, *RestorePublicationRequest) (*RestorePublicationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestorePublication not implemented")
@@ -264,6 +280,24 @@ func _PublicationService_GetPublicationDetails_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PublicationService_GetPublicationDocument_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPublicationDocumentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PublicationServiceServer).GetPublicationDocument(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PublicationService_GetPublicationDocument_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PublicationServiceServer).GetPublicationDocument(ctx, req.(*GetPublicationDocumentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PublicationService_RestorePublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RestorePublicationRequest)
 	if err := dec(in); err != nil {
@@ -308,6 +342,10 @@ var PublicationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPublicationDetails",
 			Handler:    _PublicationService_GetPublicationDetails_Handler,
+		},
+		{
+			MethodName: "GetPublicationDocument",
+			Handler:    _PublicationService_GetPublicationDocument_Handler,
 		},
 		{
 			MethodName: "RestorePublication",

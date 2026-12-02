@@ -48,6 +48,9 @@ const (
 	// PublicationServiceGetPublicationDetailsProcedure is the fully-qualified name of the
 	// PublicationService's GetPublicationDetails RPC.
 	PublicationServiceGetPublicationDetailsProcedure = "/publication.v1.PublicationService/GetPublicationDetails"
+	// PublicationServiceGetPublicationDocumentProcedure is the fully-qualified name of the
+	// PublicationService's GetPublicationDocument RPC.
+	PublicationServiceGetPublicationDocumentProcedure = "/publication.v1.PublicationService/GetPublicationDocument"
 	// PublicationServiceRestorePublicationProcedure is the fully-qualified name of the
 	// PublicationService's RestorePublication RPC.
 	PublicationServiceRestorePublicationProcedure = "/publication.v1.PublicationService/RestorePublication"
@@ -63,6 +66,7 @@ type PublicationServiceClient interface {
 	GetPublications(context.Context, *v1.GetPublicationsRequest) (*v1.GetPublicationsResponse, error)
 	ListPublications(context.Context, *v1.ListPublicationsRequest) (*v1.ListPublicationsResponse, error)
 	GetPublicationDetails(context.Context, *v1.GetPublicationDetailsRequest) (*v1.GetPublicationDetailsResponse, error)
+	GetPublicationDocument(context.Context, *v1.GetPublicationDocumentRequest) (*v1.GetPublicationDocumentResponse, error)
 	// Restores a previous document as a new revision.
 	RestorePublication(context.Context, *v1.RestorePublicationRequest) (*v1.RestorePublicationResponse, error)
 }
@@ -108,6 +112,12 @@ func NewPublicationServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(publicationServiceMethods.ByName("GetPublicationDetails")),
 			connect.WithClientOptions(opts...),
 		),
+		getPublicationDocument: connect.NewClient[v1.GetPublicationDocumentRequest, v1.GetPublicationDocumentResponse](
+			httpClient,
+			baseURL+PublicationServiceGetPublicationDocumentProcedure,
+			connect.WithSchema(publicationServiceMethods.ByName("GetPublicationDocument")),
+			connect.WithClientOptions(opts...),
+		),
 		restorePublication: connect.NewClient[v1.RestorePublicationRequest, v1.RestorePublicationResponse](
 			httpClient,
 			baseURL+PublicationServiceRestorePublicationProcedure,
@@ -119,12 +129,13 @@ func NewPublicationServiceClient(httpClient connect.HTTPClient, baseURL string, 
 
 // publicationServiceClient implements PublicationServiceClient.
 type publicationServiceClient struct {
-	publish               *connect.Client[v1.PublishRequest, v1.PublishResponse]
-	unpublish             *connect.Client[v1.UnpublishRequest, v1.UnpublishResponse]
-	getPublications       *connect.Client[v1.GetPublicationsRequest, v1.GetPublicationsResponse]
-	listPublications      *connect.Client[v1.ListPublicationsRequest, v1.ListPublicationsResponse]
-	getPublicationDetails *connect.Client[v1.GetPublicationDetailsRequest, v1.GetPublicationDetailsResponse]
-	restorePublication    *connect.Client[v1.RestorePublicationRequest, v1.RestorePublicationResponse]
+	publish                *connect.Client[v1.PublishRequest, v1.PublishResponse]
+	unpublish              *connect.Client[v1.UnpublishRequest, v1.UnpublishResponse]
+	getPublications        *connect.Client[v1.GetPublicationsRequest, v1.GetPublicationsResponse]
+	listPublications       *connect.Client[v1.ListPublicationsRequest, v1.ListPublicationsResponse]
+	getPublicationDetails  *connect.Client[v1.GetPublicationDetailsRequest, v1.GetPublicationDetailsResponse]
+	getPublicationDocument *connect.Client[v1.GetPublicationDocumentRequest, v1.GetPublicationDocumentResponse]
+	restorePublication     *connect.Client[v1.RestorePublicationRequest, v1.RestorePublicationResponse]
 }
 
 // Publish calls publication.v1.PublicationService.Publish.
@@ -172,6 +183,15 @@ func (c *publicationServiceClient) GetPublicationDetails(ctx context.Context, re
 	return nil, err
 }
 
+// GetPublicationDocument calls publication.v1.PublicationService.GetPublicationDocument.
+func (c *publicationServiceClient) GetPublicationDocument(ctx context.Context, req *v1.GetPublicationDocumentRequest) (*v1.GetPublicationDocumentResponse, error) {
+	response, err := c.getPublicationDocument.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
 // RestorePublication calls publication.v1.PublicationService.RestorePublication.
 func (c *publicationServiceClient) RestorePublication(ctx context.Context, req *v1.RestorePublicationRequest) (*v1.RestorePublicationResponse, error) {
 	response, err := c.restorePublication.CallUnary(ctx, connect.NewRequest(req))
@@ -191,6 +211,7 @@ type PublicationServiceHandler interface {
 	GetPublications(context.Context, *v1.GetPublicationsRequest) (*v1.GetPublicationsResponse, error)
 	ListPublications(context.Context, *v1.ListPublicationsRequest) (*v1.ListPublicationsResponse, error)
 	GetPublicationDetails(context.Context, *v1.GetPublicationDetailsRequest) (*v1.GetPublicationDetailsResponse, error)
+	GetPublicationDocument(context.Context, *v1.GetPublicationDocumentRequest) (*v1.GetPublicationDocumentResponse, error)
 	// Restores a previous document as a new revision.
 	RestorePublication(context.Context, *v1.RestorePublicationRequest) (*v1.RestorePublicationResponse, error)
 }
@@ -232,6 +253,12 @@ func NewPublicationServiceHandler(svc PublicationServiceHandler, opts ...connect
 		connect.WithSchema(publicationServiceMethods.ByName("GetPublicationDetails")),
 		connect.WithHandlerOptions(opts...),
 	)
+	publicationServiceGetPublicationDocumentHandler := connect.NewUnaryHandlerSimple(
+		PublicationServiceGetPublicationDocumentProcedure,
+		svc.GetPublicationDocument,
+		connect.WithSchema(publicationServiceMethods.ByName("GetPublicationDocument")),
+		connect.WithHandlerOptions(opts...),
+	)
 	publicationServiceRestorePublicationHandler := connect.NewUnaryHandlerSimple(
 		PublicationServiceRestorePublicationProcedure,
 		svc.RestorePublication,
@@ -250,6 +277,8 @@ func NewPublicationServiceHandler(svc PublicationServiceHandler, opts ...connect
 			publicationServiceListPublicationsHandler.ServeHTTP(w, r)
 		case PublicationServiceGetPublicationDetailsProcedure:
 			publicationServiceGetPublicationDetailsHandler.ServeHTTP(w, r)
+		case PublicationServiceGetPublicationDocumentProcedure:
+			publicationServiceGetPublicationDocumentHandler.ServeHTTP(w, r)
 		case PublicationServiceRestorePublicationProcedure:
 			publicationServiceRestorePublicationHandler.ServeHTTP(w, r)
 		default:
@@ -279,6 +308,10 @@ func (UnimplementedPublicationServiceHandler) ListPublications(context.Context, 
 
 func (UnimplementedPublicationServiceHandler) GetPublicationDetails(context.Context, *v1.GetPublicationDetailsRequest) (*v1.GetPublicationDetailsResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("publication.v1.PublicationService.GetPublicationDetails is not implemented"))
+}
+
+func (UnimplementedPublicationServiceHandler) GetPublicationDocument(context.Context, *v1.GetPublicationDocumentRequest) (*v1.GetPublicationDocumentResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("publication.v1.PublicationService.GetPublicationDocument is not implemented"))
 }
 
 func (UnimplementedPublicationServiceHandler) RestorePublication(context.Context, *v1.RestorePublicationRequest) (*v1.RestorePublicationResponse, error) {

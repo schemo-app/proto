@@ -481,6 +481,43 @@ export declare type EndpointOpens = Message<"publication.v1.EndpointOpens"> & {
 export declare const EndpointOpensSchema: GenMessage<EndpointOpens>;
 
 /**
+ * @generated from message publication.v1.GetPublicationDocumentRequest
+ */
+export declare type GetPublicationDocumentRequest = Message<"publication.v1.GetPublicationDocumentRequest"> & {
+  /**
+   * @generated from field: string publication_id = 1;
+   */
+  publicationId: string;
+};
+
+/**
+ * Describes the message publication.v1.GetPublicationDocumentRequest.
+ * Use `create(GetPublicationDocumentRequestSchema)` to create a new message.
+ */
+export declare const GetPublicationDocumentRequestSchema: GenMessage<GetPublicationDocumentRequest>;
+
+/**
+ * @generated from message publication.v1.GetPublicationDocumentResponse
+ */
+export declare type GetPublicationDocumentResponse = Message<"publication.v1.GetPublicationDocumentResponse"> & {
+  /**
+   * @generated from field: publication.v1.Publication publication = 1;
+   */
+  publication?: Publication | undefined;
+
+  /**
+   * @generated from field: bytes document = 2;
+   */
+  document: Uint8Array;
+};
+
+/**
+ * Describes the message publication.v1.GetPublicationDocumentResponse.
+ * Use `create(GetPublicationDocumentResponseSchema)` to create a new message.
+ */
+export declare const GetPublicationDocumentResponseSchema: GenMessage<GetPublicationDocumentResponse>;
+
+/**
  * @generated from message publication.v1.RestorePublicationRequest
  */
 export declare type RestorePublicationRequest = Message<"publication.v1.RestorePublicationRequest"> & {
@@ -672,6 +709,14 @@ export declare const PublicationService: GenService<{
     methodKind: "unary";
     input: typeof GetPublicationDetailsRequestSchema;
     output: typeof GetPublicationDetailsResponseSchema;
+  },
+  /**
+   * @generated from rpc publication.v1.PublicationService.GetPublicationDocument
+   */
+  getPublicationDocument: {
+    methodKind: "unary";
+    input: typeof GetPublicationDocumentRequestSchema;
+    output: typeof GetPublicationDocumentResponseSchema;
   },
   /**
    * Restores a previous document as a new revision.

@@ -31,6 +31,10 @@ service PublicationService {
     option (common.v1.access) = ACCESS_WORKSPACE_READ;
   }
 
+  rpc GetPublicationDocument(GetPublicationDocumentRequest) returns (GetPublicationDocumentResponse) {
+    option (common.v1.access) = ACCESS_WORKSPACE_READ;
+  }
+
   // Restores a previous document as a new revision.
   rpc RestorePublication(RestorePublicationRequest) returns (RestorePublicationResponse) {
     option (common.v1.access) = ACCESS_WORKSPACE_WRITE;
@@ -225,6 +229,15 @@ message EndpointOpens {
   string endpoint_id = 1;
 
   int64 opens = 2;
+}
+
+message GetPublicationDocumentRequest {
+  string publication_id = 1;
+}
+
+message GetPublicationDocumentResponse {
+  Publication publication = 1;
+  bytes document = 2;
 }
 
 message RestorePublicationRequest {
