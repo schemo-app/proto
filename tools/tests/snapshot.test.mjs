@@ -50,3 +50,24 @@ test('publication endpoints carry the new protocols and examples without changin
         assert.equal(validate(document), false)
     }
 })
+
+test('a page that shows scripts carries each level of the chain and nothing unnamed', () => {
+    const document = structuredClone(fixture)
+    document.options.scripts = true
+    const endpoint = document.collection.groups[0].endpoints[0]
+    endpoint.scripts = [
+        { scope: 'collection', name: 'Store', phase: 'pre', code: 'sign(request)' },
+        { scope: 'request', name: 'List items', phase: 'post', code: 'check(response)' },
+    ]
+    assert.equal(validate(document), true, JSON.stringify(validate.errors))
+    for (const mutate of [
+        script => { script.phase = 'during' },
+        script => { script.scope = 'workspace' },
+        script => { delete script.code },
+        script => { script.secret = 'must not be copied' },
+    ]) {
+        const changed = structuredClone(document)
+        mutate(changed.collection.groups[0].endpoints[0].scripts[0])
+        assert.equal(validate(changed), false)
+    }
+})

@@ -116,6 +116,58 @@ func (x PublicationStatus) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
+// The stretch of time a page's activity is read over, ending today.
+type ActivityPeriod int32
+
+const (
+	// Read as MONTH.
+	ActivityPeriod_ACTIVITY_PERIOD_UNSPECIFIED ActivityPeriod = 0
+	// The last seven days.
+	ActivityPeriod_ACTIVITY_PERIOD_WEEK ActivityPeriod = 1
+	// The last thirty days.
+	ActivityPeriod_ACTIVITY_PERIOD_MONTH ActivityPeriod = 2
+	// The last twelve calendar months, the current one included.
+	ActivityPeriod_ACTIVITY_PERIOD_YEAR ActivityPeriod = 3
+)
+
+// Enum value maps for ActivityPeriod.
+var (
+	ActivityPeriod_name = map[int32]string{
+		0: "ACTIVITY_PERIOD_UNSPECIFIED",
+		1: "ACTIVITY_PERIOD_WEEK",
+		2: "ACTIVITY_PERIOD_MONTH",
+		3: "ACTIVITY_PERIOD_YEAR",
+	}
+	ActivityPeriod_value = map[string]int32{
+		"ACTIVITY_PERIOD_UNSPECIFIED": 0,
+		"ACTIVITY_PERIOD_WEEK":        1,
+		"ACTIVITY_PERIOD_MONTH":       2,
+		"ACTIVITY_PERIOD_YEAR":        3,
+	}
+)
+
+func (x ActivityPeriod) Enum() *ActivityPeriod {
+	p := new(ActivityPeriod)
+	*p = x
+	return p
+}
+
+func (x ActivityPeriod) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ActivityPeriod) Descriptor() protoreflect.EnumDescriptor {
+	return file_publication_v1_publication_proto_enumTypes[2].Descriptor()
+}
+
+func (ActivityPeriod) Type() protoreflect.EnumType {
+	return &file_publication_v1_publication_proto_enumTypes[2]
+}
+
+func (x ActivityPeriod) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 type Publication struct {
 	state                      protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Id              string                 `protobuf:"bytes,1,opt,name=id,proto3"`
@@ -1145,6 +1197,7 @@ func (b0 ListPublicationsResponse_builder) Build() *ListPublicationsResponse {
 type GetPublicationDetailsRequest struct {
 	state                    protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_PublicationId string                 `protobuf:"bytes,1,opt,name=publication_id,json=publicationId,proto3"`
+	xxx_hidden_Period        ActivityPeriod         `protobuf:"varint,2,opt,name=period,proto3,enum=publication.v1.ActivityPeriod"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
@@ -1181,14 +1234,26 @@ func (x *GetPublicationDetailsRequest) GetPublicationId() string {
 	return ""
 }
 
+func (x *GetPublicationDetailsRequest) GetPeriod() ActivityPeriod {
+	if x != nil {
+		return x.xxx_hidden_Period
+	}
+	return ActivityPeriod_ACTIVITY_PERIOD_UNSPECIFIED
+}
+
 func (x *GetPublicationDetailsRequest) SetPublicationId(v string) {
 	x.xxx_hidden_PublicationId = v
+}
+
+func (x *GetPublicationDetailsRequest) SetPeriod(v ActivityPeriod) {
+	x.xxx_hidden_Period = v
 }
 
 type GetPublicationDetailsRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
 	PublicationId string
+	Period        ActivityPeriod
 }
 
 func (b0 GetPublicationDetailsRequest_builder) Build() *GetPublicationDetailsRequest {
@@ -1196,6 +1261,7 @@ func (b0 GetPublicationDetailsRequest_builder) Build() *GetPublicationDetailsReq
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_PublicationId = b.PublicationId
+	x.xxx_hidden_Period = b.Period
 	return m0
 }
 
@@ -1204,6 +1270,7 @@ type GetPublicationDetailsResponse struct {
 	xxx_hidden_Views    int64                  `protobuf:"varint,1,opt,name=views,proto3"`
 	xxx_hidden_Imports  int64                  `protobuf:"varint,2,opt,name=imports,proto3"`
 	xxx_hidden_Versions *[]*PublicationVersion `protobuf:"bytes,3,rep,name=versions,proto3"`
+	xxx_hidden_Activity *PublicationActivity   `protobuf:"bytes,4,opt,name=activity,proto3"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -1256,6 +1323,13 @@ func (x *GetPublicationDetailsResponse) GetVersions() []*PublicationVersion {
 	return nil
 }
 
+func (x *GetPublicationDetailsResponse) GetActivity() *PublicationActivity {
+	if x != nil {
+		return x.xxx_hidden_Activity
+	}
+	return nil
+}
+
 func (x *GetPublicationDetailsResponse) SetViews(v int64) {
 	x.xxx_hidden_Views = v
 }
@@ -1268,12 +1342,29 @@ func (x *GetPublicationDetailsResponse) SetVersions(v []*PublicationVersion) {
 	x.xxx_hidden_Versions = &v
 }
 
+func (x *GetPublicationDetailsResponse) SetActivity(v *PublicationActivity) {
+	x.xxx_hidden_Activity = v
+}
+
+func (x *GetPublicationDetailsResponse) HasActivity() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Activity != nil
+}
+
+func (x *GetPublicationDetailsResponse) ClearActivity() {
+	x.xxx_hidden_Activity = nil
+}
+
 type GetPublicationDetailsResponse_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
+	// Views and imports over the last thirty days.
 	Views    int64
 	Imports  int64
 	Versions []*PublicationVersion
+	Activity *PublicationActivity
 }
 
 func (b0 GetPublicationDetailsResponse_builder) Build() *GetPublicationDetailsResponse {
@@ -1283,6 +1374,264 @@ func (b0 GetPublicationDetailsResponse_builder) Build() *GetPublicationDetailsRe
 	x.xxx_hidden_Views = b.Views
 	x.xxx_hidden_Imports = b.Imports
 	x.xxx_hidden_Versions = &b.Versions
+	x.xxx_hidden_Activity = b.Activity
+	return m0
+}
+
+// What readers did with a page over the asked period.
+type PublicationActivity struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Series        []int64                `protobuf:"varint,1,rep,packed,name=series,proto3"`
+	xxx_hidden_Views         int64                  `protobuf:"varint,2,opt,name=views,proto3"`
+	xxx_hidden_Imports       int64                  `protobuf:"varint,3,opt,name=imports,proto3"`
+	xxx_hidden_Opens         int64                  `protobuf:"varint,4,opt,name=opens,proto3"`
+	xxx_hidden_Tries         int64                  `protobuf:"varint,5,opt,name=tries,proto3"`
+	xxx_hidden_Readers       int64                  `protobuf:"varint,6,opt,name=readers,proto3"`
+	xxx_hidden_PreviousViews int64                  `protobuf:"varint,7,opt,name=previous_views,json=previousViews,proto3,oneof"`
+	xxx_hidden_Top           *[]*EndpointOpens      `protobuf:"bytes,8,rep,name=top,proto3"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *PublicationActivity) Reset() {
+	*x = PublicationActivity{}
+	mi := &file_publication_v1_publication_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicationActivity) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicationActivity) ProtoMessage() {}
+
+func (x *PublicationActivity) ProtoReflect() protoreflect.Message {
+	mi := &file_publication_v1_publication_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *PublicationActivity) GetSeries() []int64 {
+	if x != nil {
+		return x.xxx_hidden_Series
+	}
+	return nil
+}
+
+func (x *PublicationActivity) GetViews() int64 {
+	if x != nil {
+		return x.xxx_hidden_Views
+	}
+	return 0
+}
+
+func (x *PublicationActivity) GetImports() int64 {
+	if x != nil {
+		return x.xxx_hidden_Imports
+	}
+	return 0
+}
+
+func (x *PublicationActivity) GetOpens() int64 {
+	if x != nil {
+		return x.xxx_hidden_Opens
+	}
+	return 0
+}
+
+func (x *PublicationActivity) GetTries() int64 {
+	if x != nil {
+		return x.xxx_hidden_Tries
+	}
+	return 0
+}
+
+func (x *PublicationActivity) GetReaders() int64 {
+	if x != nil {
+		return x.xxx_hidden_Readers
+	}
+	return 0
+}
+
+func (x *PublicationActivity) GetPreviousViews() int64 {
+	if x != nil {
+		return x.xxx_hidden_PreviousViews
+	}
+	return 0
+}
+
+func (x *PublicationActivity) GetTop() []*EndpointOpens {
+	if x != nil {
+		if x.xxx_hidden_Top != nil {
+			return *x.xxx_hidden_Top
+		}
+	}
+	return nil
+}
+
+func (x *PublicationActivity) SetSeries(v []int64) {
+	x.xxx_hidden_Series = v
+}
+
+func (x *PublicationActivity) SetViews(v int64) {
+	x.xxx_hidden_Views = v
+}
+
+func (x *PublicationActivity) SetImports(v int64) {
+	x.xxx_hidden_Imports = v
+}
+
+func (x *PublicationActivity) SetOpens(v int64) {
+	x.xxx_hidden_Opens = v
+}
+
+func (x *PublicationActivity) SetTries(v int64) {
+	x.xxx_hidden_Tries = v
+}
+
+func (x *PublicationActivity) SetReaders(v int64) {
+	x.xxx_hidden_Readers = v
+}
+
+func (x *PublicationActivity) SetPreviousViews(v int64) {
+	x.xxx_hidden_PreviousViews = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
+}
+
+func (x *PublicationActivity) SetTop(v []*EndpointOpens) {
+	x.xxx_hidden_Top = &v
+}
+
+func (x *PublicationActivity) HasPreviousViews() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *PublicationActivity) ClearPreviousViews() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_PreviousViews = 0
+}
+
+type PublicationActivity_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Views per day for a week or a month, per calendar month for a year; the oldest first, the
+	// current day or month last.
+	Series  []int64
+	Views   int64
+	Imports int64
+	// Requests a reader opened on the page.
+	Opens int64
+	// Requests a reader sent from the page with Try it.
+	Tries int64
+	// Readers counted once a day: one who came on three days counts three times.
+	Readers int64
+	// Views over the period just before this one. Absent when the page did not stand through all of
+	// it, so that a comparison is never drawn against a part of a period.
+	PreviousViews *int64
+	// The requests opened most over the period, the most opened first: a few more than a device lists,
+	// so that it can leave out the ones it no longer holds.
+	Top []*EndpointOpens
+}
+
+func (b0 PublicationActivity_builder) Build() *PublicationActivity {
+	m0 := &PublicationActivity{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Series = b.Series
+	x.xxx_hidden_Views = b.Views
+	x.xxx_hidden_Imports = b.Imports
+	x.xxx_hidden_Opens = b.Opens
+	x.xxx_hidden_Tries = b.Tries
+	x.xxx_hidden_Readers = b.Readers
+	if b.PreviousViews != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
+		x.xxx_hidden_PreviousViews = *b.PreviousViews
+	}
+	x.xxx_hidden_Top = &b.Top
+	return m0
+}
+
+type EndpointOpens struct {
+	state                 protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_EndpointId string                 `protobuf:"bytes,1,opt,name=endpoint_id,json=endpointId,proto3"`
+	xxx_hidden_Opens      int64                  `protobuf:"varint,2,opt,name=opens,proto3"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *EndpointOpens) Reset() {
+	*x = EndpointOpens{}
+	mi := &file_publication_v1_publication_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EndpointOpens) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EndpointOpens) ProtoMessage() {}
+
+func (x *EndpointOpens) ProtoReflect() protoreflect.Message {
+	mi := &file_publication_v1_publication_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *EndpointOpens) GetEndpointId() string {
+	if x != nil {
+		return x.xxx_hidden_EndpointId
+	}
+	return ""
+}
+
+func (x *EndpointOpens) GetOpens() int64 {
+	if x != nil {
+		return x.xxx_hidden_Opens
+	}
+	return 0
+}
+
+func (x *EndpointOpens) SetEndpointId(v string) {
+	x.xxx_hidden_EndpointId = v
+}
+
+func (x *EndpointOpens) SetOpens(v int64) {
+	x.xxx_hidden_Opens = v
+}
+
+type EndpointOpens_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The endpoint's id in the published document.
+	EndpointId string
+	Opens      int64
+}
+
+func (b0 EndpointOpens_builder) Build() *EndpointOpens {
+	m0 := &EndpointOpens{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_EndpointId = b.EndpointId
+	x.xxx_hidden_Opens = b.Opens
 	return m0
 }
 
@@ -1296,7 +1645,7 @@ type RestorePublicationRequest struct {
 
 func (x *RestorePublicationRequest) Reset() {
 	*x = RestorePublicationRequest{}
-	mi := &file_publication_v1_publication_proto_msgTypes[12]
+	mi := &file_publication_v1_publication_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1308,7 +1657,7 @@ func (x *RestorePublicationRequest) String() string {
 func (*RestorePublicationRequest) ProtoMessage() {}
 
 func (x *RestorePublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_publication_v1_publication_proto_msgTypes[12]
+	mi := &file_publication_v1_publication_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1367,7 +1716,7 @@ type RestorePublicationResponse struct {
 
 func (x *RestorePublicationResponse) Reset() {
 	*x = RestorePublicationResponse{}
-	mi := &file_publication_v1_publication_proto_msgTypes[13]
+	mi := &file_publication_v1_publication_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1379,7 +1728,7 @@ func (x *RestorePublicationResponse) String() string {
 func (*RestorePublicationResponse) ProtoMessage() {}
 
 func (x *RestorePublicationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_publication_v1_publication_proto_msgTypes[13]
+	mi := &file_publication_v1_publication_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1504,13 +1853,29 @@ const file_publication_v1_publication_proto_rawDesc = "" +
 	"page_token\x18\x04 \x01(\tR\tpageToken\"\x83\x01\n" +
 	"\x18ListPublicationsResponse\x12?\n" +
 	"\fpublications\x18\x01 \x03(\v2\x1b.publication.v1.PublicationR\fpublications\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"E\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"}\n" +
 	"\x1cGetPublicationDetailsRequest\x12%\n" +
-	"\x0epublication_id\x18\x01 \x01(\tR\rpublicationId\"\x8f\x01\n" +
+	"\x0epublication_id\x18\x01 \x01(\tR\rpublicationId\x126\n" +
+	"\x06period\x18\x02 \x01(\x0e2\x1e.publication.v1.ActivityPeriodR\x06period\"\xd0\x01\n" +
 	"\x1dGetPublicationDetailsResponse\x12\x14\n" +
 	"\x05views\x18\x01 \x01(\x03R\x05views\x12\x18\n" +
 	"\aimports\x18\x02 \x01(\x03R\aimports\x12>\n" +
-	"\bversions\x18\x03 \x03(\v2\".publication.v1.PublicationVersionR\bversions\"^\n" +
+	"\bversions\x18\x03 \x03(\v2\".publication.v1.PublicationVersionR\bversions\x12?\n" +
+	"\bactivity\x18\x04 \x01(\v2#.publication.v1.PublicationActivityR\bactivity\"\x93\x02\n" +
+	"\x13PublicationActivity\x12\x16\n" +
+	"\x06series\x18\x01 \x03(\x03R\x06series\x12\x14\n" +
+	"\x05views\x18\x02 \x01(\x03R\x05views\x12\x18\n" +
+	"\aimports\x18\x03 \x01(\x03R\aimports\x12\x14\n" +
+	"\x05opens\x18\x04 \x01(\x03R\x05opens\x12\x14\n" +
+	"\x05tries\x18\x05 \x01(\x03R\x05tries\x12\x18\n" +
+	"\areaders\x18\x06 \x01(\x03R\areaders\x12*\n" +
+	"\x0eprevious_views\x18\a \x01(\x03H\x00R\rpreviousViews\x88\x01\x01\x12/\n" +
+	"\x03top\x18\b \x03(\v2\x1d.publication.v1.EndpointOpensR\x03topB\x11\n" +
+	"\x0f_previous_views\"F\n" +
+	"\rEndpointOpens\x12\x1f\n" +
+	"\vendpoint_id\x18\x01 \x01(\tR\n" +
+	"endpointId\x12\x14\n" +
+	"\x05opens\x18\x02 \x01(\x03R\x05opens\"^\n" +
 	"\x19RestorePublicationRequest\x12%\n" +
 	"\x0epublication_id\x18\x01 \x01(\tR\rpublicationId\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\"w\n" +
@@ -1526,7 +1891,12 @@ const file_publication_v1_publication_proto_rawDesc = "" +
 	"\x11PublicationStatus\x12\"\n" +
 	"\x1ePUBLICATION_STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19PUBLICATION_STATUS_ACTIVE\x10\x01\x12\x1e\n" +
-	"\x1aPUBLICATION_STATUS_REVOKED\x10\x022\x84\x05\n" +
+	"\x1aPUBLICATION_STATUS_REVOKED\x10\x02*\x80\x01\n" +
+	"\x0eActivityPeriod\x12\x1f\n" +
+	"\x1bACTIVITY_PERIOD_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14ACTIVITY_PERIOD_WEEK\x10\x01\x12\x19\n" +
+	"\x15ACTIVITY_PERIOD_MONTH\x10\x02\x12\x18\n" +
+	"\x14ACTIVITY_PERIOD_YEAR\x10\x032\x84\x05\n" +
 	"\x12PublicationService\x12P\n" +
 	"\aPublish\x12\x1e.publication.v1.PublishRequest\x1a\x1f.publication.v1.PublishResponse\"\x04\xc8\xf3\x18\x12\x12V\n" +
 	"\tUnpublish\x12 .publication.v1.UnpublishRequest\x1a!.publication.v1.UnpublishResponse\"\x04\xc8\xf3\x18\x12\x12h\n" +
@@ -1535,57 +1905,63 @@ const file_publication_v1_publication_proto_rawDesc = "" +
 	"\x15GetPublicationDetails\x12,.publication.v1.GetPublicationDetailsRequest\x1a-.publication.v1.GetPublicationDetailsResponse\"\x04\xc8\xf3\x18\x10\x12q\n" +
 	"\x12RestorePublication\x12).publication.v1.RestorePublicationRequest\x1a*.publication.v1.RestorePublicationResponse\"\x04\xc8\xf3\x18\x12B;Z9github.com/schemo-app/proto/go/publication/v1;publicationb\x06proto3"
 
-var file_publication_v1_publication_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_publication_v1_publication_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_publication_v1_publication_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_publication_v1_publication_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_publication_v1_publication_proto_goTypes = []any{
 	(Visibility)(0),                       // 0: publication.v1.Visibility
 	(PublicationStatus)(0),                // 1: publication.v1.PublicationStatus
-	(*Publication)(nil),                   // 2: publication.v1.Publication
-	(*PublicationVersion)(nil),            // 3: publication.v1.PublicationVersion
-	(*PublishRequest)(nil),                // 4: publication.v1.PublishRequest
-	(*PublishResponse)(nil),               // 5: publication.v1.PublishResponse
-	(*UnpublishRequest)(nil),              // 6: publication.v1.UnpublishRequest
-	(*UnpublishResponse)(nil),             // 7: publication.v1.UnpublishResponse
-	(*GetPublicationsRequest)(nil),        // 8: publication.v1.GetPublicationsRequest
-	(*GetPublicationsResponse)(nil),       // 9: publication.v1.GetPublicationsResponse
-	(*ListPublicationsRequest)(nil),       // 10: publication.v1.ListPublicationsRequest
-	(*ListPublicationsResponse)(nil),      // 11: publication.v1.ListPublicationsResponse
-	(*GetPublicationDetailsRequest)(nil),  // 12: publication.v1.GetPublicationDetailsRequest
-	(*GetPublicationDetailsResponse)(nil), // 13: publication.v1.GetPublicationDetailsResponse
-	(*RestorePublicationRequest)(nil),     // 14: publication.v1.RestorePublicationRequest
-	(*RestorePublicationResponse)(nil),    // 15: publication.v1.RestorePublicationResponse
-	(*timestamppb.Timestamp)(nil),         // 16: google.protobuf.Timestamp
+	(ActivityPeriod)(0),                   // 2: publication.v1.ActivityPeriod
+	(*Publication)(nil),                   // 3: publication.v1.Publication
+	(*PublicationVersion)(nil),            // 4: publication.v1.PublicationVersion
+	(*PublishRequest)(nil),                // 5: publication.v1.PublishRequest
+	(*PublishResponse)(nil),               // 6: publication.v1.PublishResponse
+	(*UnpublishRequest)(nil),              // 7: publication.v1.UnpublishRequest
+	(*UnpublishResponse)(nil),             // 8: publication.v1.UnpublishResponse
+	(*GetPublicationsRequest)(nil),        // 9: publication.v1.GetPublicationsRequest
+	(*GetPublicationsResponse)(nil),       // 10: publication.v1.GetPublicationsResponse
+	(*ListPublicationsRequest)(nil),       // 11: publication.v1.ListPublicationsRequest
+	(*ListPublicationsResponse)(nil),      // 12: publication.v1.ListPublicationsResponse
+	(*GetPublicationDetailsRequest)(nil),  // 13: publication.v1.GetPublicationDetailsRequest
+	(*GetPublicationDetailsResponse)(nil), // 14: publication.v1.GetPublicationDetailsResponse
+	(*PublicationActivity)(nil),           // 15: publication.v1.PublicationActivity
+	(*EndpointOpens)(nil),                 // 16: publication.v1.EndpointOpens
+	(*RestorePublicationRequest)(nil),     // 17: publication.v1.RestorePublicationRequest
+	(*RestorePublicationResponse)(nil),    // 18: publication.v1.RestorePublicationResponse
+	(*timestamppb.Timestamp)(nil),         // 19: google.protobuf.Timestamp
 }
 var file_publication_v1_publication_proto_depIdxs = []int32{
 	0,  // 0: publication.v1.Publication.visibility:type_name -> publication.v1.Visibility
 	1,  // 1: publication.v1.Publication.status:type_name -> publication.v1.PublicationStatus
-	16, // 2: publication.v1.Publication.published_at:type_name -> google.protobuf.Timestamp
-	16, // 3: publication.v1.Publication.updated_at:type_name -> google.protobuf.Timestamp
-	16, // 4: publication.v1.PublicationVersion.published_at:type_name -> google.protobuf.Timestamp
+	19, // 2: publication.v1.Publication.published_at:type_name -> google.protobuf.Timestamp
+	19, // 3: publication.v1.Publication.updated_at:type_name -> google.protobuf.Timestamp
+	19, // 4: publication.v1.PublicationVersion.published_at:type_name -> google.protobuf.Timestamp
 	0,  // 5: publication.v1.PublishRequest.visibility:type_name -> publication.v1.Visibility
-	2,  // 6: publication.v1.PublishResponse.publication:type_name -> publication.v1.Publication
-	2,  // 7: publication.v1.GetPublicationsResponse.publications:type_name -> publication.v1.Publication
+	3,  // 6: publication.v1.PublishResponse.publication:type_name -> publication.v1.Publication
+	3,  // 7: publication.v1.GetPublicationsResponse.publications:type_name -> publication.v1.Publication
 	1,  // 8: publication.v1.ListPublicationsRequest.status:type_name -> publication.v1.PublicationStatus
-	2,  // 9: publication.v1.ListPublicationsResponse.publications:type_name -> publication.v1.Publication
-	3,  // 10: publication.v1.GetPublicationDetailsResponse.versions:type_name -> publication.v1.PublicationVersion
-	2,  // 11: publication.v1.RestorePublicationResponse.publication:type_name -> publication.v1.Publication
-	4,  // 12: publication.v1.PublicationService.Publish:input_type -> publication.v1.PublishRequest
-	6,  // 13: publication.v1.PublicationService.Unpublish:input_type -> publication.v1.UnpublishRequest
-	8,  // 14: publication.v1.PublicationService.GetPublications:input_type -> publication.v1.GetPublicationsRequest
-	10, // 15: publication.v1.PublicationService.ListPublications:input_type -> publication.v1.ListPublicationsRequest
-	12, // 16: publication.v1.PublicationService.GetPublicationDetails:input_type -> publication.v1.GetPublicationDetailsRequest
-	14, // 17: publication.v1.PublicationService.RestorePublication:input_type -> publication.v1.RestorePublicationRequest
-	5,  // 18: publication.v1.PublicationService.Publish:output_type -> publication.v1.PublishResponse
-	7,  // 19: publication.v1.PublicationService.Unpublish:output_type -> publication.v1.UnpublishResponse
-	9,  // 20: publication.v1.PublicationService.GetPublications:output_type -> publication.v1.GetPublicationsResponse
-	11, // 21: publication.v1.PublicationService.ListPublications:output_type -> publication.v1.ListPublicationsResponse
-	13, // 22: publication.v1.PublicationService.GetPublicationDetails:output_type -> publication.v1.GetPublicationDetailsResponse
-	15, // 23: publication.v1.PublicationService.RestorePublication:output_type -> publication.v1.RestorePublicationResponse
-	18, // [18:24] is the sub-list for method output_type
-	12, // [12:18] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	3,  // 9: publication.v1.ListPublicationsResponse.publications:type_name -> publication.v1.Publication
+	2,  // 10: publication.v1.GetPublicationDetailsRequest.period:type_name -> publication.v1.ActivityPeriod
+	4,  // 11: publication.v1.GetPublicationDetailsResponse.versions:type_name -> publication.v1.PublicationVersion
+	15, // 12: publication.v1.GetPublicationDetailsResponse.activity:type_name -> publication.v1.PublicationActivity
+	16, // 13: publication.v1.PublicationActivity.top:type_name -> publication.v1.EndpointOpens
+	3,  // 14: publication.v1.RestorePublicationResponse.publication:type_name -> publication.v1.Publication
+	5,  // 15: publication.v1.PublicationService.Publish:input_type -> publication.v1.PublishRequest
+	7,  // 16: publication.v1.PublicationService.Unpublish:input_type -> publication.v1.UnpublishRequest
+	9,  // 17: publication.v1.PublicationService.GetPublications:input_type -> publication.v1.GetPublicationsRequest
+	11, // 18: publication.v1.PublicationService.ListPublications:input_type -> publication.v1.ListPublicationsRequest
+	13, // 19: publication.v1.PublicationService.GetPublicationDetails:input_type -> publication.v1.GetPublicationDetailsRequest
+	17, // 20: publication.v1.PublicationService.RestorePublication:input_type -> publication.v1.RestorePublicationRequest
+	6,  // 21: publication.v1.PublicationService.Publish:output_type -> publication.v1.PublishResponse
+	8,  // 22: publication.v1.PublicationService.Unpublish:output_type -> publication.v1.UnpublishResponse
+	10, // 23: publication.v1.PublicationService.GetPublications:output_type -> publication.v1.GetPublicationsResponse
+	12, // 24: publication.v1.PublicationService.ListPublications:output_type -> publication.v1.ListPublicationsResponse
+	14, // 25: publication.v1.PublicationService.GetPublicationDetails:output_type -> publication.v1.GetPublicationDetailsResponse
+	18, // 26: publication.v1.PublicationService.RestorePublication:output_type -> publication.v1.RestorePublicationResponse
+	21, // [21:27] is the sub-list for method output_type
+	15, // [15:21] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_publication_v1_publication_proto_init() }
@@ -1593,13 +1969,14 @@ func file_publication_v1_publication_proto_init() {
 	if File_publication_v1_publication_proto != nil {
 		return
 	}
+	file_publication_v1_publication_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_publication_v1_publication_proto_rawDesc), len(file_publication_v1_publication_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   14,
+			NumEnums:      3,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

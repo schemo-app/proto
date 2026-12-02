@@ -23,7 +23,8 @@
             "title": "Options", "type": "object", "additionalProperties": false,
             "required": ["docs", "examples", "tryIt"],
             "properties": {
-                "docs": { "type": "boolean" }, "examples": { "type": "boolean" }, "tryIt": { "type": "boolean" }
+                "docs": { "type": "boolean" }, "examples": { "type": "boolean" }, "tryIt": { "type": "boolean" },
+                "scripts": { "type": "boolean" }
             }
         },
         "Generator": {
@@ -60,7 +61,19 @@
                 "responses": { "type": ["array", "null"], "items": { "$ref": "#/definitions/Response" } },
                 "protocol": { "type": "string", "enum": ["gql", "grpc", "ws", "sse"] },
                 "operation": { "type": "string" },
-                "variables": { "type": "string" }
+                "variables": { "type": "string" },
+                "scripts": { "type": "array", "items": { "$ref": "#/definitions/Script" }, "description": "What runs around the request, the collection's first and the request's own last. Written only when the page shows scripts." }
+            }
+        },
+        "Script": {
+            "title": "Script", "description": "One level's script for one phase of a request.",
+            "type": "object", "additionalProperties": false,
+            "required": ["scope", "name", "phase", "code"],
+            "properties": {
+                "scope": { "type": "string", "pattern": "^(collection|folder|request)$", "description": "The level the script is written on: collection, folder or request. A string, not an enum, so that the generated Go keeps the name Collection." },
+                "name": { "type": "string" },
+                "phase": { "type": "string", "enum": ["pre", "post"] },
+                "code": { "type": "string" }
             }
         },
         "Parameter": {

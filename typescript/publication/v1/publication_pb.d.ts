@@ -343,6 +343,11 @@ export declare type GetPublicationDetailsRequest = Message<"publication.v1.GetPu
    * @generated from field: string publication_id = 1;
    */
   publicationId: string;
+
+  /**
+   * @generated from field: publication.v1.ActivityPeriod period = 2;
+   */
+  period: ActivityPeriod;
 };
 
 /**
@@ -356,6 +361,8 @@ export declare const GetPublicationDetailsRequestSchema: GenMessage<GetPublicati
  */
 export declare type GetPublicationDetailsResponse = Message<"publication.v1.GetPublicationDetailsResponse"> & {
   /**
+   * Views and imports over the last thirty days.
+   *
    * @generated from field: int64 views = 1;
    */
   views: bigint;
@@ -369,6 +376,11 @@ export declare type GetPublicationDetailsResponse = Message<"publication.v1.GetP
    * @generated from field: repeated publication.v1.PublicationVersion versions = 3;
    */
   versions: PublicationVersion[];
+
+  /**
+   * @generated from field: publication.v1.PublicationActivity activity = 4;
+   */
+  activity?: PublicationActivity | undefined;
 };
 
 /**
@@ -376,6 +388,97 @@ export declare type GetPublicationDetailsResponse = Message<"publication.v1.GetP
  * Use `create(GetPublicationDetailsResponseSchema)` to create a new message.
  */
 export declare const GetPublicationDetailsResponseSchema: GenMessage<GetPublicationDetailsResponse>;
+
+/**
+ * What readers did with a page over the asked period.
+ *
+ * @generated from message publication.v1.PublicationActivity
+ */
+export declare type PublicationActivity = Message<"publication.v1.PublicationActivity"> & {
+  /**
+   * Views per day for a week or a month, per calendar month for a year; the oldest first, the
+   * current day or month last.
+   *
+   * @generated from field: repeated int64 series = 1;
+   */
+  series: bigint[];
+
+  /**
+   * @generated from field: int64 views = 2;
+   */
+  views: bigint;
+
+  /**
+   * @generated from field: int64 imports = 3;
+   */
+  imports: bigint;
+
+  /**
+   * Requests a reader opened on the page.
+   *
+   * @generated from field: int64 opens = 4;
+   */
+  opens: bigint;
+
+  /**
+   * Requests a reader sent from the page with Try it.
+   *
+   * @generated from field: int64 tries = 5;
+   */
+  tries: bigint;
+
+  /**
+   * Readers counted once a day: one who came on three days counts three times.
+   *
+   * @generated from field: int64 readers = 6;
+   */
+  readers: bigint;
+
+  /**
+   * Views over the period just before this one. Absent when the page did not stand through all of
+   * it, so that a comparison is never drawn against a part of a period.
+   *
+   * @generated from field: optional int64 previous_views = 7;
+   */
+  previousViews?: bigint | undefined;
+
+  /**
+   * The requests opened most over the period, the most opened first: a few more than a device lists,
+   * so that it can leave out the ones it no longer holds.
+   *
+   * @generated from field: repeated publication.v1.EndpointOpens top = 8;
+   */
+  top: EndpointOpens[];
+};
+
+/**
+ * Describes the message publication.v1.PublicationActivity.
+ * Use `create(PublicationActivitySchema)` to create a new message.
+ */
+export declare const PublicationActivitySchema: GenMessage<PublicationActivity>;
+
+/**
+ * @generated from message publication.v1.EndpointOpens
+ */
+export declare type EndpointOpens = Message<"publication.v1.EndpointOpens"> & {
+  /**
+   * The endpoint's id in the published document.
+   *
+   * @generated from field: string endpoint_id = 1;
+   */
+  endpointId: string;
+
+  /**
+   * @generated from field: int64 opens = 2;
+   */
+  opens: bigint;
+};
+
+/**
+ * Describes the message publication.v1.EndpointOpens.
+ * Use `create(EndpointOpensSchema)` to create a new message.
+ */
+export declare const EndpointOpensSchema: GenMessage<EndpointOpens>;
 
 /**
  * @generated from message publication.v1.RestorePublicationRequest
@@ -480,6 +583,46 @@ export enum PublicationStatus {
  * Describes the enum publication.v1.PublicationStatus.
  */
 export declare const PublicationStatusSchema: GenEnum<PublicationStatus>;
+
+/**
+ * The stretch of time a page's activity is read over, ending today.
+ *
+ * @generated from enum publication.v1.ActivityPeriod
+ */
+export enum ActivityPeriod {
+  /**
+   * Read as MONTH.
+   *
+   * @generated from enum value: ACTIVITY_PERIOD_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The last seven days.
+   *
+   * @generated from enum value: ACTIVITY_PERIOD_WEEK = 1;
+   */
+  WEEK = 1,
+
+  /**
+   * The last thirty days.
+   *
+   * @generated from enum value: ACTIVITY_PERIOD_MONTH = 2;
+   */
+  MONTH = 2,
+
+  /**
+   * The last twelve calendar months, the current one included.
+   *
+   * @generated from enum value: ACTIVITY_PERIOD_YEAR = 3;
+   */
+  YEAR = 3,
+}
+
+/**
+ * Describes the enum publication.v1.ActivityPeriod.
+ */
+export declare const ActivityPeriodSchema: GenEnum<ActivityPeriod>;
 
 /**
  * @generated from service publication.v1.PublicationService

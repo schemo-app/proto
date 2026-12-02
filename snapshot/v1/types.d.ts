@@ -57,6 +57,11 @@ export interface Endpoint {
     protocol?:   Protocol;
     operation?:  string;
     variables?:  string;
+    /**
+     * What runs around the request, the collection's first and the request's own last. Written
+     * only when the page shows scripts.
+     */
+    scripts?: Script[];
 }
 
 export interface Body {
@@ -88,6 +93,22 @@ export interface Response {
     body:   string;
 }
 
+/**
+ * One level's script for one phase of a request.
+ */
+export interface Script {
+    /**
+     * The level the script is written on: collection, folder or request. A string, not an enum,
+     * so that the generated Go keeps the name Collection.
+     */
+    scope: string;
+    name:  string;
+    phase: Phase;
+    code:  string;
+}
+
+export type Phase = "pre" | "post";
+
 export interface Variable {
     key:   string;
     value: string;
@@ -107,6 +128,7 @@ export interface Options {
     docs:     boolean;
     examples: boolean;
     tryIt:    boolean;
+    scripts?: boolean;
 }
 
 export interface Prose {

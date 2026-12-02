@@ -70,6 +70,9 @@ type Endpoint struct {
 	Protocol    *Protocol   `json:"protocol,omitempty"`
 	Operation   *string     `json:"operation,omitempty"`
 	Variables   *string     `json:"variables,omitempty"`
+	// What runs around the request, the collection's first and the request's own last. Written
+	// only when the page shows scripts.
+	Scripts []Script `json:"scripts,omitempty"`
 }
 
 type Body struct {
@@ -99,6 +102,16 @@ type Response struct {
 	Body   string `json:"body"`
 }
 
+// One level's script for one phase of a request.
+type Script struct {
+	// The level the script is written on: collection, folder or request. A string, not an enum,
+	// so that the generated Go keeps the name Collection.
+	Scope string `json:"scope"`
+	Name  string `json:"name"`
+	Phase Phase  `json:"phase"`
+	Code  string `json:"code"`
+}
+
 type Variable struct {
 	Key   string `json:"key"`
 	Value string `json:"value"`
@@ -115,9 +128,10 @@ type Generator struct {
 }
 
 type Options struct {
-	Docs     bool `json:"docs"`
-	Examples bool `json:"examples"`
-	TryIt    bool `json:"tryIt"`
+	Docs     bool  `json:"docs"`
+	Examples bool  `json:"examples"`
+	TryIt    bool  `json:"tryIt"`
+	Scripts  *bool `json:"scripts,omitempty"`
 }
 
 type Prose struct {
@@ -134,6 +148,13 @@ const (
 	Grpc Protocol = "grpc"
 	SSE  Protocol = "sse"
 	Ws   Protocol = "ws"
+)
+
+type Phase string
+
+const (
+	Post Phase = "post"
+	Pre  Phase = "pre"
 )
 
 const Format = "schemo.collection-snapshot"
