@@ -71,3 +71,42 @@ test('a page that shows scripts carries each level of the chain and nothing unna
         assert.equal(validate(changed), false)
     }
 })
+
+test('an endpoint read from an API description carries what its schemas declare, and earlier documents still read', () => {
+    const document = structuredClone(fixture)
+    const endpoint = document.collection.groups[0].endpoints[0]
+    endpoint.deprecated = true
+    Object.assign(endpoint.parameters[0], {
+        type: 'integer', format: 'int32', enum: ['10', '50'], default: '10', deprecated: true,
+        minimum: 1, maximum: 100,
+    })
+    endpoint.parameters.push({
+        name: 'ids', in: 'query', type: 'array', items: 'integer', required: false,
+        description: '', example: '', minItems: 1, maxItems: 20,
+    })
+    endpoint.body.fields.push({
+        name: 'prices[].price_type_id', type: 'integer', required: true, description: 'Price type',
+        nullable: true, minimum: 0, example: '3',
+    }, {
+        name: 'code', type: 'string', required: false, description: '', minLength: 1, maxLength: 64,
+    })
+    endpoint.responses = [
+        { status: 200, name: 'One item', body: '{"id":1}', description: 'Found',
+            fields: [{ name: 'id', type: 'integer', required: true, description: 'Identifier' }] },
+        { status: 200, name: 'Empty', body: '{"id":null}', description: 'Found' },
+        { status: 204, name: 'No content', body: '', description: 'Deleted' },
+    ]
+    assert.equal(validate(document), true, JSON.stringify(validate.errors))
+
+    for (const mutate of [
+        one => { one.parameters[0].enum = [10] },
+        one => { one.parameters[0].maxLength = -1 },
+        one => { one.body.fields[0].nullable = 'yes' },
+        one => { one.responses[0].fields[0].secret = 'must not be copied' },
+        one => { one.deprecated = 'true' },
+    ]) {
+        const changed = structuredClone(document)
+        mutate(changed.collection.groups[0].endpoints[0])
+        assert.equal(validate(changed), false)
+    }
+})
