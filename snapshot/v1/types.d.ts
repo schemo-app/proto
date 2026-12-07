@@ -61,7 +61,8 @@ export interface Endpoint {
      * What runs around the request, the collection's first and the request's own last. Written
      * only when the page shows scripts.
      */
-    scripts?: Script[];
+    scripts?:    Script[];
+    deprecated?: boolean;
 }
 
 export interface Body {
@@ -70,10 +71,39 @@ export interface Body {
 }
 
 export interface Field {
+    /**
+     * A nested field is named by its path: `prices[].price_type_id` is a field of each object
+     * of the array `prices`.
+     */
     name:        string;
     type:        string;
     required:    boolean;
     description: string;
+    /**
+     * What the description says the value is beyond its type: int64, date-time, uuid.
+     */
+    format?: string;
+    /**
+     * The type of an array's elements.
+     */
+    items?:      string;
+    nullable?:   boolean;
+    deprecated?: boolean;
+    /**
+     * The values allowed, each as the text a request carries.
+     */
+    enum?: string[];
+    /**
+     * The value assumed when none is sent, as text.
+     */
+    default?:   string;
+    minimum?:   number;
+    maximum?:   number;
+    minLength?: number;
+    maxLength?: number;
+    minItems?:  number;
+    maxItems?:  number;
+    example?:   string;
 }
 
 export interface Parameter {
@@ -83,6 +113,30 @@ export interface Parameter {
     required:    boolean;
     description: string;
     example:     string;
+    /**
+     * What the description says the value is beyond its type: int64, date-time, uuid.
+     */
+    format?: string;
+    /**
+     * The type of an array's elements.
+     */
+    items?:      string;
+    nullable?:   boolean;
+    deprecated?: boolean;
+    /**
+     * The values allowed, each as the text a request carries.
+     */
+    enum?: string[];
+    /**
+     * The value assumed when none is sent, as text.
+     */
+    default?:   string;
+    minimum?:   number;
+    maximum?:   number;
+    minLength?: number;
+    maxLength?: number;
+    minItems?:  number;
+    maxItems?:  number;
 }
 
 export type Protocol = "gql" | "grpc" | "ws" | "sse";
@@ -91,6 +145,15 @@ export interface Response {
     status: number;
     name:   string;
     body:   string;
+    /**
+     * What the status means, as the API description declares it; name tells one example of it
+     * from another.
+     */
+    description?: string;
+    /**
+     * The body's fields as its schema declares them.
+     */
+    fields?: Field[];
 }
 
 /**
