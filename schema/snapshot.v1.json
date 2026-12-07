@@ -62,7 +62,8 @@
                 "protocol": { "type": "string", "enum": ["gql", "grpc", "ws", "sse"] },
                 "operation": { "type": "string" },
                 "variables": { "type": "string" },
-                "scripts": { "type": "array", "items": { "$ref": "#/definitions/Script" }, "description": "What runs around the request, the collection's first and the request's own last. Written only when the page shows scripts." }
+                "scripts": { "type": "array", "items": { "$ref": "#/definitions/Script" }, "description": "What runs around the request, the collection's first and the request's own last. Written only when the page shows scripts." },
+                "deprecated": { "type": "boolean" }
             }
         },
         "Script": {
@@ -81,7 +82,15 @@
             "required": ["name", "in", "type", "required", "description", "example"],
             "properties": {
                 "name": { "type": "string" }, "in": { "type": "string" }, "type": { "type": "string" },
-                "required": { "type": "boolean" }, "description": { "type": "string" }, "example": { "type": "string" }
+                "required": { "type": "boolean" }, "description": { "type": "string" }, "example": { "type": "string" },
+                "format": { "type": "string", "description": "What the description says the value is beyond its type: int64, date-time, uuid." },
+                "items": { "type": "string", "description": "The type of an array's elements." },
+                "nullable": { "type": "boolean" }, "deprecated": { "type": "boolean" },
+                "enum": { "type": "array", "items": { "type": "string" }, "description": "The values allowed, each as the text a request carries." },
+                "default": { "type": "string", "description": "The value assumed when none is sent, as text." },
+                "minimum": { "type": "number" }, "maximum": { "type": "number" },
+                "minLength": { "type": "integer", "minimum": 0 }, "maxLength": { "type": "integer", "minimum": 0 },
+                "minItems": { "type": "integer", "minimum": 0 }, "maxItems": { "type": "integer", "minimum": 0 }
             }
         },
         "Body": {
@@ -96,14 +105,28 @@
             "title": "Field", "type": "object", "additionalProperties": false,
             "required": ["name", "type", "required", "description"],
             "properties": {
-                "name": { "type": "string" }, "type": { "type": "string" },
-                "required": { "type": "boolean" }, "description": { "type": "string" }
+                "name": { "type": "string", "description": "A nested field is named by its path: `prices[].price_type_id` is a field of each object of the array `prices`." },
+                "type": { "type": "string" },
+                "required": { "type": "boolean" }, "description": { "type": "string" },
+                "format": { "type": "string", "description": "What the description says the value is beyond its type: int64, date-time, uuid." },
+                "items": { "type": "string", "description": "The type of an array's elements." },
+                "nullable": { "type": "boolean" }, "deprecated": { "type": "boolean" },
+                "enum": { "type": "array", "items": { "type": "string" }, "description": "The values allowed, each as the text a request carries." },
+                "default": { "type": "string", "description": "The value assumed when none is sent, as text." },
+                "minimum": { "type": "number" }, "maximum": { "type": "number" },
+                "minLength": { "type": "integer", "minimum": 0 }, "maxLength": { "type": "integer", "minimum": 0 },
+                "minItems": { "type": "integer", "minimum": 0 }, "maxItems": { "type": "integer", "minimum": 0 },
+                "example": { "type": "string" }
             }
         },
         "Response": {
             "title": "Response", "type": "object", "additionalProperties": false,
             "required": ["status", "name", "body"],
-            "properties": { "status": { "type": "integer" }, "name": { "type": "string" }, "body": { "type": "string" } }
+            "properties": {
+                "status": { "type": "integer" }, "name": { "type": "string" }, "body": { "type": "string" },
+                "description": { "type": "string", "description": "What the status means, as the API description declares it; name tells one example of it from another." },
+                "fields": { "type": "array", "items": { "$ref": "#/definitions/Field" }, "description": "The body's fields as its schema declares them." }
+            }
         },
         "Variable": {
             "title": "Variable", "type": "object", "additionalProperties": false,

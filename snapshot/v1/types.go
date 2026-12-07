@@ -72,7 +72,8 @@ type Endpoint struct {
 	Variables   *string     `json:"variables,omitempty"`
 	// What runs around the request, the collection's first and the request's own last. Written
 	// only when the page shows scripts.
-	Scripts []Script `json:"scripts,omitempty"`
+	Scripts    []Script `json:"scripts,omitempty"`
+	Deprecated *bool    `json:"deprecated,omitempty"`
 }
 
 type Body struct {
@@ -81,10 +82,29 @@ type Body struct {
 }
 
 type Field struct {
+	// A nested field is named by its path: `prices[].price_type_id` is a field of each object
+	// of the array `prices`.
 	Name        string `json:"name"`
 	Type        string `json:"type"`
 	Required    bool   `json:"required"`
 	Description string `json:"description"`
+	// What the description says the value is beyond its type: int64, date-time, uuid.
+	Format *string `json:"format,omitempty"`
+	// The type of an array's elements.
+	Items      *string `json:"items,omitempty"`
+	Nullable   *bool   `json:"nullable,omitempty"`
+	Deprecated *bool   `json:"deprecated,omitempty"`
+	// The values allowed, each as the text a request carries.
+	Enum []string `json:"enum,omitempty"`
+	// The value assumed when none is sent, as text.
+	Default   *string  `json:"default,omitempty"`
+	Minimum   *float64 `json:"minimum,omitempty"`
+	Maximum   *float64 `json:"maximum,omitempty"`
+	MinLength *int64   `json:"minLength,omitempty"`
+	MaxLength *int64   `json:"maxLength,omitempty"`
+	MinItems  *int64   `json:"minItems,omitempty"`
+	MaxItems  *int64   `json:"maxItems,omitempty"`
+	Example   *string  `json:"example,omitempty"`
 }
 
 type Parameter struct {
@@ -94,12 +114,33 @@ type Parameter struct {
 	Required    bool   `json:"required"`
 	Description string `json:"description"`
 	Example     string `json:"example"`
+	// What the description says the value is beyond its type: int64, date-time, uuid.
+	Format *string `json:"format,omitempty"`
+	// The type of an array's elements.
+	Items      *string `json:"items,omitempty"`
+	Nullable   *bool   `json:"nullable,omitempty"`
+	Deprecated *bool   `json:"deprecated,omitempty"`
+	// The values allowed, each as the text a request carries.
+	Enum []string `json:"enum,omitempty"`
+	// The value assumed when none is sent, as text.
+	Default   *string  `json:"default,omitempty"`
+	Minimum   *float64 `json:"minimum,omitempty"`
+	Maximum   *float64 `json:"maximum,omitempty"`
+	MinLength *int64   `json:"minLength,omitempty"`
+	MaxLength *int64   `json:"maxLength,omitempty"`
+	MinItems  *int64   `json:"minItems,omitempty"`
+	MaxItems  *int64   `json:"maxItems,omitempty"`
 }
 
 type Response struct {
 	Status int64  `json:"status"`
 	Name   string `json:"name"`
 	Body   string `json:"body"`
+	// What the status means, as the API description declares it; name tells one example of it
+	// from another.
+	Description *string `json:"description,omitempty"`
+	// The body's fields as its schema declares them.
+	Fields []Field `json:"fields,omitempty"`
 }
 
 // One level's script for one phase of a request.
